@@ -1,13 +1,12 @@
 package com.mycompany.triregistry.security;
 
-/**
- * 操作員資格区分。
- * 標準仕様書(第7-2-(1) 別紙1)に「操作員資格区分を参照する」とあるが、区分値の定義は示されていないため、
- * ここでは仮に2区分としている。自治体・ベンダーの定義に合わせて変更すること。
- */
+/** shokuin テーブルの資格フラグに対応する業務資格。 */
 public enum Qualification {
-    ADMIN("管理者"),
-    OPERATOR("一般職員");
+    IDO("異動業務"),
+    SHOMEI("証明業務"),
+    KESSAI("決裁"),
+    MINKEI("民刑業務"),
+    SYSTEM_MAINTENANCE("システムメンテナンス");
 
     private final String label;
 

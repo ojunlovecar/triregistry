@@ -1,36 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd" version="6.0">
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="
+         https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+
     <display-name>TriRegistry 戸籍業務メニュー</display-name>
-<!-- 
-      【動作確認専用】ログインできる操作者。形式は「ID:パスワード:氏名:資格区分」をカンマ区切り。
-      資格区分は ADMIN または OPERATOR。パスワードは半角英数字15桁以内。
-      本番では必ず削除し、自治体の認証基盤・職員DBに接続する OperatorRepository に差し替えること。
-     -->
+
+    <!-- MySQL DataSource -->
     <context-param>
-        <param-name>koseki.login.demoOperators</param-name>
-        <param-value>admin01:Admin12345:管理者サンプル:ADMIN,user01:User12345:戸籍担当サンプル:OPERATOR</param-value>
+        <param-name>koseki.datasource.jndi</param-name>
+        <param-value>java:comp/env/jdbc/MasterDb</param-value>
     </context-param>
-    <!--  連続して認証に失敗できる回数。到達するとアカウントがロックされる。  -->
+
+    <!-- ログイン失敗回数 -->
     <context-param>
         <param-name>koseki.login.maxFailures</param-name>
         <param-value>5</param-value>
     </context-param>
-    <!--  ロックが自動解除されるまでの時間(分)。  -->
+
+    <!-- アカウントロック時間（分） -->
     <context-param>
         <param-name>koseki.login.lockMinutes</param-name>
         <param-value>30</param-value>
     </context-param>
+
+    <!-- テスト用アカウントの表示 -->
     <context-param>
         <param-name>koseki.login.showTestAccounts</param-name>
-        <param-value>true</param-value>
+        <param-value>false</param-value>
     </context-param>
+
+    <!-- セッション設定 -->
     <session-config>
         <session-timeout>30</session-timeout>
         <cookie-config>
             <http-only>true</http-only>
         </cookie-config>
     </session-config>
+
+    <!-- 初期表示 -->
     <welcome-file-list>
         <welcome-file>index.html</welcome-file>
     </welcome-file-list>
+
 </web-app>

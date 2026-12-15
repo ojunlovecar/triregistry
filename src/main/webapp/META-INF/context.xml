@@ -1,2 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Context path="/TriRegistry"/>
+
+<Context path="/TriRegistry">
+
+    <Resource
+        name="jdbc/MasterDb"
+        auth="Container"
+        type="javax.sql.DataSource"
+        driverClassName="com.mysql.cj.jdbc.Driver"
+        url="jdbc:mysql://localhost:3306/master_db?useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=Asia/Tokyo"
+        username="app_user"
+        password="DB接続パスワード"
+        maxTotal="20"
+        maxIdle="10"
+        maxWaitMillis="10000"
+    />
+
+</Context>
