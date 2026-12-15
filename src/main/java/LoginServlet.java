@@ -1,4 +1,4 @@
-package com.mycompany.triregistry;
+
 
 import java.io.IOException;
 
