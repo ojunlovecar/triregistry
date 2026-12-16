@@ -57,6 +57,9 @@ public final class MySqlOperatorRepository implements OperatorRepository {
                     return false;
                 }
                 String encoded = rs.getString("password_hash");
+
+                // ハッシュ形式を確認（パスワードやハッシュ値そのものは出力しない）
+                System.out.println("ハッシュ形式：" + PasswordHash.identifyFormat(encoded));
                 return PasswordHash.verify(password, encoded);
             }
         } catch (SQLException ex) {

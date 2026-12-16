@@ -21,7 +21,36 @@ public final class PasswordHash {
     private static final String ALGORITHM = "PBKDF2WithHmacSHA256";
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    private PasswordHash() { }
+    private PasswordHash() {
+    }
+    
+    public static String identifyFormat(String encoded) 
+    {
+        if (encoded == null || encoded.isEmpty()) 
+        {
+            return "未設定";
+        }
+
+        if (encoded.startsWith("PBKDF2WithHmacSHA256$")) {
+            return "PBKDF2WithHmacSHA256";
+        }
+
+        if (encoded.startsWith("$2a$")
+                || encoded.startsWith("$2b$")
+                || encoded.startsWith("$2y$")) {
+            return "bcrypt";
+        }
+
+        if (encoded.matches("^[0-9a-fA-F]{64}$")) {
+            return "SHA-256";
+        }
+
+        if (encoded.matches("^[0-9a-fA-F]{128}$")) {
+            return "SHA-512";
+        }
+
+        return "判定不能・その他";
+    }
 
     public static String hash(String password) {
         if (password == null || password.isEmpty()) {
