@@ -16,6 +16,11 @@ import java.sql.ResultSet;
 import java.util.Arrays;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.Base64;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
 
 public class PasswordHashTest 
 {
@@ -93,15 +98,21 @@ public class PasswordHashTest
                         + PasswordHash.identifyFormat(encoded)
                 );
 
-                // パスワードを照合
-                boolean matched =
+                // UTF-8方式で照合
+                boolean resultA = testSalt(password, encoded, false);
+
+                // Base64デコード方式で照合
+                boolean resultB = testSalt(password, encoded, true);
+
+                // 結果表示
+                System.out.println("UTF-8方式：" + resultA);
+                System.out.println("Base64方式：" + resultB);
+                
+                // PasswordHash.java本体の照合処理
+                boolean actualResult =
                         PasswordHash.verify(password, encoded);
 
-                // 照合結果を表示
-                System.out.println(
-                        "パスワード照合結果："
-                        + (matched ? "一致" : "不一致")
-                );
+                System.out.println("PasswordHash.verify()：" + (actualResult ? "一致" : "不一致"));
             }
 
         } catch (Exception e) {
@@ -112,6 +123,54 @@ public class PasswordHashTest
         } finally {
 
             password = null;
+        }
+    }
+    
+    // saltの形式を変えてPBKDF2を検証する
+    private static boolean testSalt(String password,String encoded,boolean decodeBase64) 
+    {
+        try {
+            String[] parts = encoded.split("\\$", -1);
+
+            int iterations = Integer.parseInt(parts[1]);
+
+            byte[] salt;
+
+            if (decodeBase64) {
+                // Base64デコード方式
+                salt = Base64.getDecoder().decode(parts[2]);
+            } else {
+                // UTF-8変換方式
+                salt = parts[2].getBytes(StandardCharsets.UTF_8);
+            }
+
+            byte[] expected =
+                    Base64.getDecoder().decode(parts[3]);
+
+            PBEKeySpec spec = new PBEKeySpec(
+                    password.toCharArray(),
+                    salt,
+                    iterations,
+                    256
+            );
+
+            try {
+                SecretKeyFactory factory =
+                        SecretKeyFactory.getInstance(
+                                "PBKDF2WithHmacSHA256"
+                        );
+
+                byte[] actual =
+                        factory.generateSecret(spec).getEncoded();
+
+                return MessageDigest.isEqual(expected, actual);
+
+            } finally {
+                spec.clearPassword();
+            }
+
+        } catch (Exception ex) {
+            return false;
         }
     }
 }

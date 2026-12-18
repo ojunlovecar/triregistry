@@ -185,9 +185,7 @@ public final class PasswordHash {
             }
 
             // Django形式のsaltはBase64ではなく文字列
-            byte[] salt = parts[2].getBytes(
-                    StandardCharsets.UTF_8
-            );
+            byte[] salt = Base64.getDecoder().decode(parts[2]);
 
             // Django形式のハッシュはBase64
             byte[] expected =
@@ -217,24 +215,21 @@ public final class PasswordHash {
      */
     private static byte[] derive(String password,byte[] salt,int iterations) 
     {
-        PBEKeySpec spec = new PBEKeySpec(
-                password.toCharArray(),
-                salt,
-                iterations,
-                KEY_BITS
-        );
+        PBEKeySpec spec = new PBEKeySpec(password.toCharArray(),salt,iterations,KEY_BITS);
 
         try 
         {
             SecretKeyFactory factory = SecretKeyFactory.getInstance(ALGORITHM);
             return factory.generateSecret(spec).getEncoded();
 
-        } catch (GeneralSecurityException ex) 
+        } 
+        catch (GeneralSecurityException ex) 
         {
             throw new IllegalStateException("パスワードハッシュを生成できません",ex);
 
-        } finally {
-
+        } 
+        finally 
+        {
             spec.clearPassword();
         }
     }
