@@ -7,6 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.Objects;
 
 /**
  * ログイン認証。次を行う。
@@ -22,12 +23,14 @@ public final class LoginService {
 
     private static final Logger AUDIT = Logger.getLogger("triregistry.audit");
 
-    private static final class Failure {
+    private static final class Failure 
+    {
         final int count;
         final Instant lastFailure;
         final Instant lockedUntil; // null ならロックされていない
 
-        Failure(int count, Instant lastFailure, Instant lockedUntil) {
+        Failure(int count, Instant lastFailure, Instant lockedUntil) 
+        {
             this.count = count;
             this.lastFailure = lastFailure;
             this.lockedUntil = lockedUntil;
@@ -44,10 +47,17 @@ public final class LoginService {
         if (maxFailures < 1) {
             throw new IllegalArgumentException("maxFailures は 1 以上");
         }
-        this.repository = repository;
+        
+        this.repository = Objects.requireNonNull(repository, "repository は必須です");
+        this.lockDuration = Objects.requireNonNull(lockDuration, "lockDuration は必須です");
+        this.clock = Objects.requireNonNull(clock, "clock は必須です");
+
+        if (lockDuration.isZero() || lockDuration.isNegative()) 
+        {
+            throw new IllegalArgumentException("lockDuration は正の時間である必要があります");
+        }
+
         this.maxFailures = maxFailures;
-        this.lockDuration = lockDuration;
-        this.clock = clock;
     }
 
     /** 認証する。画面側で形式チェック済みの値を渡すこと。 */
