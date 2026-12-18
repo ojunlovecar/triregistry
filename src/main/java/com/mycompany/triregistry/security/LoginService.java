@@ -68,9 +68,6 @@ public final class LoginService {
 
         System.out.println("パスワード照合結果："+ (passwordOk ? "一致" : "不一致"));
 
-        // アカウントロック状態
-        System.out.println("アカウントロック状態："+ isLocked(operatorId, now));
-
         if (operator != null && passwordOk) {
             failures.remove(operatorId);
             audit("LOGIN_SUCCESS", operatorId, remoteAddr, null);
