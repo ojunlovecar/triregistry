@@ -12,7 +12,6 @@ import javax.crypto.spec.PBEKeySpec;
 public final class PasswordHash {
 
     public static final int DEFAULT_ITERATIONS = 310_000;
-
     private static final int SALT_BYTES = 16;
     private static final int KEY_BITS = 256;
 
@@ -96,21 +95,16 @@ public final class PasswordHash {
     /**
      * ハッシュ形式を判定して照合処理を振り分ける
      */
-    public static boolean verify(
-            String password,
-            String encoded) {
+    public static boolean verify(String password,String encoded) {
 
-        if (password == null
-                || encoded == null
-                || encoded.isEmpty()) {
+        if (password == null|| encoded == null|| encoded.isEmpty()) {
             return false;
         }
 
         if (encoded.startsWith(ALGORITHM + "$")) {
             return verifyJava(password, encoded);
         }
-
-        if (encoded.startsWith(DJANGO_ALGORITHM + "$")) {
+        else if (encoded.startsWith(DJANGO_ALGORITHM + "$")) {
             return verifyDjango(password, encoded);
         }
 
@@ -120,12 +114,10 @@ public final class PasswordHash {
     /**
      * Java独自形式のハッシュを照合する
      */
-    private static boolean verifyJava(
-            String password,
-            String encoded) {
-
-        try {
-
+    private static boolean verifyJava(String password,String encoded) 
+    {
+        try 
+        {
             String[] parts = encoded.split("\\$", -1);
 
             if (parts.length != 4
@@ -159,7 +151,9 @@ public final class PasswordHash {
 
             return MessageDigest.isEqual(expected, actual);
 
-        } catch (IllegalArgumentException ex) {
+        } 
+        catch (IllegalArgumentException ex) 
+        {
             return false;
         }
     }
@@ -170,10 +164,8 @@ public final class PasswordHash {
      * 形式:
      * pbkdf2_sha256$反復回数$salt$Base64ハッシュ
      */
-    private static boolean verifyDjango(
-            String password,
-            String encoded) {
-
+    private static boolean verifyDjango(String password,String encoded) 
+    {
         try {
 
             String[] parts = encoded.split("\\$", -1);
@@ -213,7 +205,9 @@ public final class PasswordHash {
 
             return MessageDigest.isEqual(expected, actual);
 
-        } catch (IllegalArgumentException ex) {
+        } 
+        catch (IllegalArgumentException ex) 
+        {
             return false;
         }
     }
@@ -221,11 +215,8 @@ public final class PasswordHash {
     /**
      * PBKDF2によるハッシュ生成
      */
-    private static byte[] derive(
-            String password,
-            byte[] salt,
-            int iterations) {
-
+    private static byte[] derive(String password,byte[] salt,int iterations) 
+    {
         PBEKeySpec spec = new PBEKeySpec(
                 password.toCharArray(),
                 salt,
@@ -233,19 +224,14 @@ public final class PasswordHash {
                 KEY_BITS
         );
 
-        try {
-
-            SecretKeyFactory factory =
-                    SecretKeyFactory.getInstance(ALGORITHM);
-
+        try 
+        {
+            SecretKeyFactory factory = SecretKeyFactory.getInstance(ALGORITHM);
             return factory.generateSecret(spec).getEncoded();
 
-        } catch (GeneralSecurityException ex) {
-
-            throw new IllegalStateException(
-                    "パスワードハッシュを生成できません",
-                    ex
-            );
+        } catch (GeneralSecurityException ex) 
+        {
+            throw new IllegalStateException("パスワードハッシュを生成できません",ex);
 
         } finally {
 

@@ -58,9 +58,16 @@ public final class MySqlOperatorRepository implements OperatorRepository {
                 }
                 String encoded = rs.getString("password_hash");
 
-                // ハッシュ形式を確認（パスワードやハッシュ値そのものは出力しない）
+                // ハッシュ形式を確認
                 System.out.println("ハッシュ形式：" + PasswordHash.identifyFormat(encoded));
-                return PasswordHash.verify(password, encoded);
+
+                // パスワード照合
+                boolean matched = PasswordHash.verify(password, encoded);
+
+                // 照合結果を確認
+                System.out.println("パスワード照合結果：" + (matched ? "一致" : "不一致"));
+
+                return matched;
             }
         } catch (SQLException ex) {
             throw new IllegalStateException("パスワード照合に失敗しました", ex);
@@ -87,4 +94,5 @@ public final class MySqlOperatorRepository implements OperatorRepository {
     private static final String DUMMY_HASH =
             "PBKDF2WithHmacSHA256$310000$MDEyMzQ1Njc4OWFiY2RlZg$"
           + "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    
 }
