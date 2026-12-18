@@ -15,14 +15,11 @@ public final class PasswordHash {
     private static final int SALT_BYTES = 16;
     private static final int KEY_BITS = 256;
 
-    private static final String ALGORITHM =
-            "PBKDF2WithHmacSHA256";
+    private static final String ALGORITHM ="PBKDF2WithHmacSHA256";
 
-    private static final String DJANGO_ALGORITHM =
-            "pbkdf2_sha256";
+    private static final String DJANGO_ALGORITHM ="pbkdf2_sha256";
 
-    private static final SecureRandom RANDOM =
-            new SecureRandom();
+    private static final SecureRandom RANDOM =new SecureRandom();
 
     private PasswordHash() {
     }
@@ -119,24 +116,23 @@ public final class PasswordHash {
         try 
         {
             String[] parts = encoded.split("\\$", -1);
-
+            int iterations = Integer.parseInt(parts[1]);
+            
             if (parts.length != 4
                     || !ALGORITHM.equals(parts[0])) {
                 return false;
             }
 
-            int iterations = Integer.parseInt(parts[1]);
+            
 
             if (iterations < 100_000
                     || iterations > 2_000_000) {
                 return false;
             }
 
-            byte[] salt =
-                    Base64.getDecoder().decode(parts[2]);
+            byte[] salt =Base64.getDecoder().decode(parts[2]);
 
-            byte[] expected =
-                    Base64.getDecoder().decode(parts[3]);
+            byte[] expected =Base64.getDecoder().decode(parts[3]);
 
             if (salt.length != SALT_BYTES
                     || expected.length != KEY_BITS / 8) {
@@ -169,37 +165,25 @@ public final class PasswordHash {
         try {
 
             String[] parts = encoded.split("\\$", -1);
-
-            if (parts.length != 4
-                    || !DJANGO_ALGORITHM.equals(parts[0])
-                    || parts[2].isEmpty()
-                    || parts[3].isEmpty()) {
-                return false;
-            }
-
             int iterations = Integer.parseInt(parts[1]);
-
-            if (iterations < 100_000
-                    || iterations > 2_000_000) {
-                return false;
-            }
-
+            
             // Django形式のsaltはBase64ではなく文字列
             byte[] salt = Base64.getDecoder().decode(parts[2]);
 
             // Django形式のハッシュはBase64
-            byte[] expected =
-                    Base64.getDecoder().decode(parts[3]);
-
-            if (expected.length != KEY_BITS / 8) {
+            byte[] expected =Base64.getDecoder().decode(parts[3]);
+            
+            if (parts.length != 4|| 
+                !DJANGO_ALGORITHM.equals(parts[0])
+                || parts[2].isEmpty()|| parts[3].isEmpty()
+                || iterations < 100_000 || iterations > 2_000_000
+                ||(expected.length != KEY_BITS / 8)   
+                ) 
+            {
                 return false;
             }
 
-            byte[] actual = derive(
-                    password,
-                    salt,
-                    iterations
-            );
+            byte[] actual = derive(password,salt,iterations);
 
             return MessageDigest.isEqual(expected, actual);
 
@@ -226,7 +210,6 @@ public final class PasswordHash {
         catch (GeneralSecurityException ex) 
         {
             throw new IllegalStateException("パスワードハッシュを生成できません",ex);
-
         } 
         finally 
         {
