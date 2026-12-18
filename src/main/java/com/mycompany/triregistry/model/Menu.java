@@ -53,8 +53,10 @@ public final class Menu {
     }
 
     public MenuItem findItem(int number) {
-        for (MenuItem item : items) {
-            if (item.getNumber() == number) {
+        for (MenuItem item : items) 
+        {
+            if (item.getNumber() == number) 
+            {
                 return item;
             }
         }

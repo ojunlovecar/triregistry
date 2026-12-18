@@ -33,10 +33,11 @@ public final class MenuRepository {
         return new MenuItem(no, label, target);
     }
 
-    private static void add(String id, String screenId, String title, int digits,
-                            boolean password, MenuItem... items) {
+    private static void add(String id, String screenId, String title, int digits,boolean password, MenuItem... items) 
+    {
         List<MenuItem> list = new ArrayList<>();
-        for (MenuItem i : items) {
+        for (MenuItem i : items) 
+        {
             list.add(i);
         }
         MENUS.put(id, new Menu(id, screenId, title, digits, password, list));
