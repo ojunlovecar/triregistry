@@ -21,6 +21,7 @@ import java.security.MessageDigest;
 import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
+import java.nio.charset.*;
 
 public class PasswordHashTest 
 {
@@ -113,6 +114,9 @@ public class PasswordHashTest
                         PasswordHash.verify(password, encoded);
 
                 System.out.println("PasswordHash.verify()：" + (actualResult ? "一致" : "不一致"));
+                System.out.println("file.encoding = " + System.getProperty("file.encoding"));
+                System.out.println("defaultCharset = " + Charset.defaultCharset());
+                System.out.println("日本語テスト：ログイン成功");
             }
 
         } catch (Exception e) {
