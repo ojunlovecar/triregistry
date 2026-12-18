@@ -35,7 +35,9 @@ public class AuthFilter implements Filter
             // ログアウト後に「戻る」で業務画面が表示されないよう、キャッシュさせない
             response.setHeader("Cache-Control", "no-store");
             chain.doFilter(req, res);
-        } else {
+        } 
+        else 
+        {
             response.sendRedirect(request.getContextPath() + "/login");
         }
     }

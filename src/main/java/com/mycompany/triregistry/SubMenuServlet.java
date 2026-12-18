@@ -21,10 +21,11 @@ public class SubMenuServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException 
+    {
         Menu menu = MenuRepository.find(req.getParameter("id"));
-        if (menu == null) {
+        if (menu == null) 
+        {
             resp.sendRedirect(req.getContextPath() + "/menu");
             return;
         }
@@ -32,10 +33,10 @@ public class SubMenuServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         Menu menu = MenuRepository.find(req.getParameter("id"));
-        if (menu == null) {
+        if (menu == null) 
+        {
             resp.sendRedirect(req.getContextPath() + "/menu");
             return;
         }
@@ -47,7 +48,8 @@ public class SubMenuServlet extends HttpServlet {
             return;
         }
 
-        if (menu.isPasswordRequired()) {
+        if (menu.isPasswordRequired()) 
+        {
             String error = MenuSupport.checkPassword(req, req.getParameter("password"));
             if (error != null) {
                 MenuSupport.render(req, resp, menu, error);
@@ -55,9 +57,12 @@ public class SubMenuServlet extends HttpServlet {
             }
         }
 
-        if (item.isSubMenu()) {
+        if (item.isSubMenu()) 
+        {
             resp.sendRedirect(req.getContextPath() + "/submenu?id=" + item.getTargetMenuId());
-        } else {
+        }
+        else 
+        {
             // TODO: 個人検索、出生届入力などの実画面ができたら、ここで画面ごとのサーブレットへ振り分ける
             MenuSupport.renderNotImplemented(req, resp, menu, item);
         }

@@ -28,8 +28,8 @@ public class LoginServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)throws ServletException, IOException 
+    {
         if (isLoggedIn(req)) {
             resp.sendRedirect(req.getContextPath() + "/menu");
             return;
@@ -43,19 +43,23 @@ public class LoginServlet extends HttpServlet {
         String id = trim(req.getParameter("operatorId"));
         String password = req.getParameter("password");
 
-        if (id.isEmpty()) {
+        if (id.isEmpty()) 
+        {
             render(req, resp, id, "操作者IDを入力してください");
             return;
         }
-        if (!OperatorIdPolicy.isValid(id)) {
+        if (!OperatorIdPolicy.isValid(id)) 
+        {
             render(req, resp, id, "操作者IDは半角英数字" + OperatorIdPolicy.MAX_LENGTH + "桁以内で入力してください");
             return;
         }
-        if (password == null || password.isEmpty()) {
+        if (password == null || password.isEmpty()) 
+        {
             render(req, resp, id, "パスワードを入力してください");
             return;
         }
-        if (!PasswordPolicy.isValidFormat(password)) {
+        if (!PasswordPolicy.isValidFormat(password)) 
+        {
             render(req, resp, id, "パスワードは半角英数字" + PasswordPolicy.MAX_LENGTH + "桁以内で入力してください");
             return;
         }
@@ -63,7 +67,8 @@ public class LoginServlet extends HttpServlet {
         LoginService service = (LoginService) req.getServletContext().getAttribute(AppInitializer.LOGIN_SERVICE);
         LoginResult result = service.authenticate(id, password, req.getRemoteAddr());
 
-        switch (result.getStatus()) {
+        switch (result.getStatus()) 
+        {
             case SUCCESS:
                 // セッション固定化攻撃対策として、認証成功時にセッションIDを変更する
                 HttpSession session = req.getSession(true);
@@ -80,17 +85,19 @@ public class LoginServlet extends HttpServlet {
         }
     }
 
-    private static boolean isLoggedIn(HttpServletRequest req) {
+    private static boolean isLoggedIn(HttpServletRequest req) 
+    {
         HttpSession session = req.getSession(false);
         return session != null && session.getAttribute(AuthFilter.SESSION_OPERATOR) instanceof Operator;
     }
 
-    private static String trim(String s) {
+    private static String trim(String s) 
+    {
         return s == null ? "" : s.trim();
     }
 
-    private void render(HttpServletRequest req, HttpServletResponse resp, String operatorId, String error)
-            throws ServletException, IOException {
+    private void render(HttpServletRequest req, HttpServletResponse resp, String operatorId, String error)throws ServletException, IOException 
+    {
         resp.setHeader("Cache-Control", "no-store");
         req.setAttribute("systemDate", EraDate.today());
         req.setAttribute("operatorId", operatorId);

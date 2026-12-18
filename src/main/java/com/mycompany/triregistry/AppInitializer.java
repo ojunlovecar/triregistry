@@ -23,36 +23,49 @@ public class AppInitializer implements ServletContextListener {
     public static final String LOGIN_SERVICE = "loginService";
 
     @Override
-    public void contextInitialized(ServletContextEvent sce) {
+    public void contextInitialized(ServletContextEvent sce) 
+    {
         ServletContext ctx = sce.getServletContext();
         int maxFailures = intParam(ctx, "koseki.login.maxFailures", 5);
         int lockMinutes = intParam(ctx, "koseki.login.lockMinutes", 30);
 
-        try {
+        try 
+        {
             String jndiName = ctx.getInitParameter("koseki.datasource.jndi");
-            if (jndiName == null || jndiName.trim().isEmpty()) {
+            if (jndiName == null || jndiName.trim().isEmpty()) 
+            {
                 jndiName = "java:comp/env/jdbc/MasterDb";
             }
             DataSource dataSource = (DataSource) new InitialContext().lookup(jndiName);
 
-            LoginService service = new LoginService(
-                    new MySqlOperatorRepository(dataSource),
-                    maxFailures, Duration.ofMinutes(lockMinutes), Clock.systemUTC());
+            LoginService service = new LoginService(new MySqlOperatorRepository(dataSource),maxFailures, Duration.ofMinutes(lockMinutes), Clock.systemUTC());
             ctx.setAttribute(LOGIN_SERVICE, service);
-        } catch (NamingException ex) {
-            throw new IllegalStateException(
-                    "MySQL DataSource を取得できません。JNDI設定を確認してください。", ex);
+        }
+        catch (NamingException ex) 
+        {
+            throw new IllegalStateException("MySQL DataSource を取得できません。JNDI設定を確認してください。", ex);
         }
     }
 
-    private static int intParam(ServletContext ctx, String name, int defaultValue) {
+    private static int intParam(ServletContext ctx, String name, int defaultValue) 
+    {
         String value = ctx.getInitParameter(name);
-        if (value == null || value.trim().isEmpty()) return defaultValue;
+        if (value == null || value.trim().isEmpty()) 
+        {
+            return defaultValue;
+        }    
+            
         try {
             int parsed = Integer.parseInt(value.trim());
-            if (parsed < 1) throw new NumberFormatException("1未満");
+            if (parsed < 1) 
+            {
+                throw new NumberFormatException("1未満");
+            }
+                
             return parsed;
-        } catch (NumberFormatException ex) {
+        } 
+        catch (NumberFormatException ex) 
+        {
             throw new IllegalArgumentException(name + " は1以上の整数で指定してください: " + value);
         }
     }

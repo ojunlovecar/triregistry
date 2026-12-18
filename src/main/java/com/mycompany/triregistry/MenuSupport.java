@@ -69,7 +69,8 @@ final class MenuSupport {
      */
     static String checkPassword(HttpServletRequest req, String password) 
     {
-        if (password == null || password.isEmpty()) {
+        if (password == null || password.isEmpty()) 
+        {
             return "パスワードを入力してください";
         }
         if (!PasswordPolicy.isValidFormat(password)) {

@@ -11,7 +11,8 @@ public final class PasswordPolicy {
     private PasswordPolicy() {
     }
 
-    public static boolean isValidFormat(String value) {
+    public static boolean isValidFormat(String value) 
+    {
         return value != null && FORMAT.matcher(value).matches();
     }
 }

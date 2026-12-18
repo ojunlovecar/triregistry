@@ -43,8 +43,10 @@ public final class LoginService {
     private final Clock clock;
     private final ConcurrentMap<String, Failure> failures = new ConcurrentHashMap<>();
 
-    public LoginService(OperatorRepository repository, int maxFailures, Duration lockDuration, Clock clock) {
-        if (maxFailures < 1) {
+    public LoginService(OperatorRepository repository, int maxFailures, Duration lockDuration, Clock clock) 
+    {
+        if (maxFailures < 1) 
+        {
             throw new IllegalArgumentException("maxFailures は 1 以上");
         }
         
@@ -61,11 +63,13 @@ public final class LoginService {
     }
 
     /** 認証する。画面側で形式チェック済みの値を渡すこと。 */
-    public LoginResult authenticate(String operatorId, String password, String remoteAddr) {
+    public LoginResult authenticate(String operatorId, String password, String remoteAddr) 
+    {
         Instant now = clock.instant();
         Operator operator = repository.find(operatorId);
 
-        if (operator != null && isLocked(operatorId, now)) {
+        if (operator != null && isLocked(operatorId, now)) 
+        {
             audit("LOGIN_LOCKED", operatorId, remoteAddr, null);
             return LoginResult.locked(); // ロック中は照合自体を行わない(総当たり防止)
         }
@@ -73,38 +77,45 @@ public final class LoginService {
         // パスワード照合
         boolean passwordOk = repository.verifyPassword(operatorId, password);
 
-        if (operator != null && passwordOk) {
+        if (operator != null && passwordOk) 
+        {
             failures.remove(operatorId);
             audit("LOGIN_SUCCESS", operatorId, remoteAddr, null);
             return LoginResult.success(operator);
         }
 
-        if (operator != null) {
+        if (operator != null) 
+        {
             Failure f = registerFailure(operatorId, now);
             audit(f.lockedUntil != null ? "LOGIN_FAILURE_LOCKED" : "LOGIN_FAILURE", operatorId, remoteAddr,
                     "failures=" + f.count);
-        } else {
+        } 
+        else 
+        {
             audit("LOGIN_FAILURE_UNKNOWN_ID", operatorId, remoteAddr, null);
         }
+        
         return LoginResult.invalid();
     }
 
     /** 管理者によるロック解除(将来の管理画面用)。 */
-    public void unlock(String operatorId) {
+    public void unlock(String operatorId) 
+    {
         failures.remove(operatorId);
     }
 
-    private boolean isLocked(String operatorId, Instant now) {
+    private boolean isLocked(String operatorId, Instant now) 
+    {
         Failure f = failures.get(operatorId);
         return f != null && f.lockedUntil != null && now.isBefore(f.lockedUntil);
     }
 
-    private Failure registerFailure(String operatorId, Instant now) {
-        return failures.compute(operatorId, (id, f) -> {
+    private Failure registerFailure(String operatorId, Instant now) 
+    {
+        return failures.compute(operatorId, (id, f) -> 
+        {
             // ロック期間が過ぎた、または最後の失敗から十分時間が経っていれば数え直す
-            boolean stale = f != null
-                    && ((f.lockedUntil != null && !now.isBefore(f.lockedUntil))
-                        || !now.isBefore(f.lastFailure.plus(lockDuration)));
+            boolean stale = f != null&& ((f.lockedUntil != null && !now.isBefore(f.lockedUntil))|| !now.isBefore(f.lastFailure.plus(lockDuration)));
             int count = (f == null || stale) ? 1 : f.count + 1;
             Instant lockedUntil = count >= maxFailures ? now.plus(lockDuration) : null;
             return new Failure(count, now, lockedUntil);
@@ -112,10 +123,10 @@ public final class LoginService {
     }
 
     /** ログに書く前に形式を確認し、改行などを含む値がログに混入しないようにする。 */
-    private static void audit(String event, String operatorId, String remoteAddr, String detail) {
+    private static void audit(String event, String operatorId, String remoteAddr, String detail) 
+    {
         String id = OperatorIdPolicy.isValid(operatorId) ? operatorId : "(invalid)";
         String addr = remoteAddr != null && remoteAddr.matches("[0-9A-Fa-f:.]{1,45}") ? remoteAddr : "(unknown)";
-        AUDIT.log(Level.INFO, "{0} operator={1} addr={2}{3}",
-                new Object[] {event, id, addr, detail == null ? "" : " " + detail});
+        AUDIT.log(Level.INFO, "{0} operator={1} addr={2}{3}",new Object[] {event, id, addr, detail == null ? "" : " " + detail});
     }
 }

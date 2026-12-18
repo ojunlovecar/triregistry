@@ -48,9 +48,15 @@ public final class Operator implements Serializable {
             return "資格なし";
         }
         StringBuilder result = new StringBuilder();
-        for (Qualification q : Qualification.values()) {
-            if (qualifications.contains(q)) {
-                if (result.length() > 0) result.append("・");
+        for (Qualification q : Qualification.values()) 
+        {
+            if (qualifications.contains(q)) 
+            {
+                if (result.length() > 0) 
+                {
+                    result.append("・");
+                }
+                    
                 result.append(q.getLabel());
             }
         }

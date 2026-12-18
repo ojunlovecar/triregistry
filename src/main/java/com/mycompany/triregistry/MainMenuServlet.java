@@ -31,20 +31,23 @@ public class MainMenuServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException 
+    {
         Menu main = MenuRepository.find(MenuRepository.MAIN);
 
         int no = MenuSupport.parseNumber(req.getParameter("selectNo"), main.getSelectDigits());
         MenuItem item = no < 0 ? null : main.findItem(no);
-        if (item == null) {
+        if (item == null) 
+        {
             MenuSupport.render(req, resp, main, "業務選択番号が正しくありません");
             return;
         }
 
         if (item.isSubMenu()) {
             resp.sendRedirect(req.getContextPath() + "/submenu?id=" + item.getTargetMenuId());
-        } else {
+        } 
+        else
+        {
             MenuSupport.renderNotImplemented(req, resp, main, item);
         }
     }

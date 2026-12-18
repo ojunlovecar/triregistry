@@ -9,16 +9,13 @@ import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-public final class PasswordHash {
-
+public final class PasswordHash 
+{
     public static final int DEFAULT_ITERATIONS = 310_000;
     private static final int SALT_BYTES = 16;
     private static final int KEY_BITS = 256;
-
     private static final String ALGORITHM ="PBKDF2WithHmacSHA256";
-
     private static final String DJANGO_ALGORITHM ="pbkdf2_sha256";
-
     private static final SecureRandom RANDOM =new SecureRandom();
 
     private PasswordHash() {
@@ -27,7 +24,8 @@ public final class PasswordHash {
     /**
      * ハッシュ形式を識別する
      */
-    public static String identifyFormat(String encoded) {
+    public static String identifyFormat(String encoded) 
+    {
 
         if (encoded == null || encoded.isEmpty()) {
             return "未設定";
@@ -62,9 +60,11 @@ public final class PasswordHash {
      * 形式:
      * PBKDF2WithHmacSHA256$反復回数$Base64ソルト$Base64ハッシュ
      */
-    public static String hash(String password) {
+    public static String hash(String password) 
+    {
 
-        if (password == null || password.isEmpty()) {
+        if (password == null || password.isEmpty()) 
+        {
             throw new IllegalArgumentException(
                     "パスワードを指定してください");
         }
@@ -72,29 +72,21 @@ public final class PasswordHash {
         byte[] salt = new byte[SALT_BYTES];
         RANDOM.nextBytes(salt);
 
-        byte[] derived = derive(
-                password,
-                salt,
-                DEFAULT_ITERATIONS
-        );
+        byte[] derived = derive(password,salt,DEFAULT_ITERATIONS);
 
-        return ALGORITHM + "$"
-                + DEFAULT_ITERATIONS + "$"
-                + Base64.getEncoder()
-                        .withoutPadding()
-                        .encodeToString(salt)
+        return ALGORITHM + "$"+ DEFAULT_ITERATIONS + "$"
+                + Base64.getEncoder().withoutPadding().encodeToString(salt)
                 + "$"
-                + Base64.getEncoder()
-                        .withoutPadding()
-                        .encodeToString(derived);
+                + Base64.getEncoder().withoutPadding().encodeToString(derived);
     }
 
     /**
      * ハッシュ形式を判定して照合処理を振り分ける
      */
-    public static boolean verify(String password,String encoded) {
-
-        if (password == null|| encoded == null|| encoded.isEmpty()) {
+    public static boolean verify(String password,String encoded) 
+    {
+        if (password == null|| encoded == null|| encoded.isEmpty()) 
+        {
             return false;
         }
 
@@ -117,33 +109,22 @@ public final class PasswordHash {
         {
             String[] parts = encoded.split("\\$", -1);
             int iterations = Integer.parseInt(parts[1]);
-            
-            if (parts.length != 4
-                    || !ALGORITHM.equals(parts[0])) {
-                return false;
-            }
-
-            
-
-            if (iterations < 100_000
-                    || iterations > 2_000_000) {
-                return false;
-            }
-
             byte[] salt =Base64.getDecoder().decode(parts[2]);
-
             byte[] expected =Base64.getDecoder().decode(parts[3]);
-
-            if (salt.length != SALT_BYTES
-                    || expected.length != KEY_BITS / 8) {
+            
+            if 
+            (
+                parts.length != 4
+                || !ALGORITHM.equals(parts[0])
+                || iterations < 100_000 || iterations > 2_000_000
+                || salt.length != SALT_BYTES
+                || (expected.length != KEY_BITS / 8)
+            ) 
+            {
                 return false;
             }
 
-            byte[] actual = derive(
-                    password,
-                    salt,
-                    iterations
-            );
+            byte[] actual = derive(password,salt,iterations);
 
             return MessageDigest.isEqual(expected, actual);
 
@@ -173,12 +154,14 @@ public final class PasswordHash {
             // Django形式のハッシュはBase64
             byte[] expected =Base64.getDecoder().decode(parts[3]);
             
-            if (parts.length != 4|| 
+            if 
+            (
+                parts.length != 4|| 
                 !DJANGO_ALGORITHM.equals(parts[0])
                 || parts[2].isEmpty()|| parts[3].isEmpty()
                 || iterations < 100_000 || iterations > 2_000_000
                 ||(expected.length != KEY_BITS / 8)   
-                ) 
+            ) 
             {
                 return false;
             }
