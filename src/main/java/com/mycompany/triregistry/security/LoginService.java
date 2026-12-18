@@ -60,13 +60,8 @@ public final class LoginService {
             return LoginResult.locked(); // ロック中は照合自体を行わない(総当たり防止)
         }
 
-        // 職員情報の取得結果
-        System.out.println("職員情報取得結果："+ (operator != null ? "取得成功" : "取得失敗"));
-
         // パスワード照合
         boolean passwordOk = repository.verifyPassword(operatorId, password);
-
-        System.out.println("パスワード照合結果："+ (passwordOk ? "一致" : "不一致"));
 
         if (operator != null && passwordOk) {
             failures.remove(operatorId);
