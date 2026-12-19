@@ -16,7 +16,7 @@ import javax.sql.DataSource;
  *
  * @author okjun
  */
-public class MySqlKojinSearchRepository 
+public final class MySqlKojinSearchRepository implements KojinSearchRepository
 {
     private final DataSource dataSource;
 
@@ -29,6 +29,7 @@ public class MySqlKojinSearchRepository
         this.dataSource = dataSource;
     }
     
+    @Override
     public List<KojinSearchResult> search(KojinSearchCondition condition) 
     {
         if (condition == null) 

@@ -139,7 +139,40 @@
             </div>
 
         </form>
+        
+        <c:if test="${not empty searchResults}">
+            <h2>検索結果</h2>
 
+            <table class="search-table">
+                <thead>
+                    <tr>
+                        <th>個人番号</th>
+                        <th>戸籍番号</th>
+                        <th>振り仮名</th>
+                        <th>漢字氏名</th>
+                        <th>生年月日</th>
+                        <th>性別区分</th>
+                        <th>本籍地</th>
+                        <th>筆頭者</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <c:forEach var="result" items="${searchResults}">
+                        <tr>
+                            <td><c:out value="${result.kojinNo}" /></td>
+                            <td><c:out value="${result.kosekiNo}" /></td>
+                            <td><c:out value="${result.furigana}" /></td>
+                            <td><c:out value="${result.kanjiName}" /></td>
+                            <td><c:out value="${result.birthDate}" /></td>
+                            <td><c:out value="${result.sexKbn}" /></td>
+                            <td><c:out value="${result.honseki}" /></td>
+                            <td><c:out value="${result.hittoshaName}" /></td>
+                        </tr>
+                    </c:forEach>
+                </tbody>
+            </table>
+        </c:if>
+        
         <nav class="pf-guide">
             <a class="btn" href="${ctx}/menu">戻る（業務選択へ）</a>
         </nav>

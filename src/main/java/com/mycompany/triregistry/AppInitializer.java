@@ -10,6 +10,8 @@ import jakarta.servlet.annotation.WebListener;
 
 import com.mycompany.triregistry.security.LoginService;
 import com.mycompany.triregistry.security.MySqlOperatorRepository;
+import com.mycompany.triregistry.search.KojinSearchRepository;
+import com.mycompany.triregistry.search.MySqlKojinSearchRepository;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
@@ -20,7 +22,8 @@ public class AppInitializer implements ServletContextListener {
 
     public static final String LOGIN_SERVICE = "loginService";
     public static final String DATA_SOURCE = "dataSource";
-
+    public static final String KOJIN_SEARCH_REPOSITORY = "kojinSearchRepository";
+    
     @Override
     public void contextInitialized(ServletContextEvent sce) 
     {
@@ -37,6 +40,9 @@ public class AppInitializer implements ServletContextListener {
             }
             DataSource dataSource = (DataSource) new InitialContext().lookup(jndiName);
             ctx.setAttribute(DATA_SOURCE, dataSource);
+            
+            KojinSearchRepository kojinSearchRepository= new MySqlKojinSearchRepository(dataSource);
+            ctx.setAttribute(KOJIN_SEARCH_REPOSITORY, kojinSearchRepository);
 
             LoginService service = new LoginService(new MySqlOperatorRepository(dataSource),maxFailures, Duration.ofMinutes(lockMinutes), Clock.systemUTC());
             ctx.setAttribute(LOGIN_SERVICE, service);
@@ -55,7 +61,8 @@ public class AppInitializer implements ServletContextListener {
             return defaultValue;
         }    
             
-        try {
+        try 
+        {
             int parsed = Integer.parseInt(value.trim());
             if (parsed < 1) 
             {

@@ -12,6 +12,10 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.time.*;
+import com.mycompany.triregistry.search.KojinSearchCondition;
+import com.mycompany.triregistry.search.KojinSearchRepository;
+import com.mycompany.triregistry.search.KojinSearchResult;
+import java.util.List;
 
 /**
  *
@@ -75,6 +79,72 @@ public class KojinSearchServlet extends HttpServlet {
     {
         request.setCharacterEncoding("UTF-8");
         request.setAttribute("systemDate",LocalDate.now().toString());
+        
+        try
+        {
+            // 検索条件を取得
+            KojinSearchCondition condition = new KojinSearchCondition(
+                    request.getParameter("furiganaLast"),
+                    request.getParameter("furiganaFirst"),
+                    request.getParameter("kanjiLast"),
+                    request.getParameter("kanjiFirst"),
+                    request.getParameter("honseki"),
+                    request.getParameter("birthDate"),
+                    request.getParameter("hittoshaLast"),
+                    request.getParameter("hittoshaFirst")
+            );
+            
+            // 検索条件がすべて空欄の場合
+            if (condition.getFurigana().isEmpty()
+                    && condition.getKanjiName().isEmpty()
+                    && condition.getHonseki().isEmpty()
+                    && condition.getBirthDate().isEmpty()
+                    && condition.getHittoshaName().isEmpty()) {
+
+                request.setAttribute("errorMessage",
+                        "検索条件を1つ以上入力してください。");
+
+                request.getRequestDispatcher(
+                        "/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
+                return;
+            }
+            
+
+            // Repositoryを取得
+            KojinSearchRepository repository= (KojinSearchRepository) getServletContext().getAttribute(AppInitializer.KOJIN_SEARCH_REPOSITORY);
+
+            if (repository == null) 
+            {
+                throw new IllegalStateException(
+                        "検索Repositoryが登録されていません");
+            }
+
+            // 個人検索を実行
+            List<KojinSearchResult> results = repository.search(condition);
+
+            if (results.size() == 0) 
+            {
+                request.setAttribute(
+                        "errorMessage",
+                        "該当者がありません。再度、検索キーを入力して下さい。");
+
+            } else if (results.size() >= 100) {
+                request.setAttribute(
+                        "errorMessage",
+                        "該当者が多過ぎます。再度、検索キーを入力して下さい。");
+
+            } 
+            else 
+            {
+                request.setAttribute("searchResults", results);
+            }
+        }
+        catch(IllegalStateException ex)
+        {
+            getServletContext().log("個人検索エラー", ex);
+            request.setAttribute("errorMessage","検索処理でエラーが発生しました。管理者に連絡してください。");
+        }
+        
         request.getRequestDispatcher("/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
     }
 
