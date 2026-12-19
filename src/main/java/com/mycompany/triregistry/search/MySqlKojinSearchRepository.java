@@ -135,9 +135,9 @@ public final class MySqlKojinSearchRepository implements KojinSearchRepository
                 }
             }
 
-        } catch (SQLException ex) {
-            throw new IllegalStateException(
-                    "個人検索に失敗しました", ex);
+        } 
+        catch (SQLException ex) {
+            throw new IllegalStateException("個人検索に失敗しました", ex);
         }
 
         return results;

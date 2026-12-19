@@ -142,7 +142,6 @@
         
         <c:if test="${not empty searchResults}">
             <h2>検索結果</h2>
-
             <table class="search-table">
                 <thead>
                     <tr>

@@ -124,16 +124,14 @@ public class KojinSearchServlet extends HttpServlet {
 
             if (results.size() == 0) 
             {
-                request.setAttribute(
-                        "errorMessage",
-                        "該当者がありません。再度、検索キーを入力して下さい。");
-
-            } else if (results.size() >= 100) {
-                request.setAttribute(
-                        "errorMessage",
-                        "該当者が多過ぎます。再度、検索キーを入力して下さい。");
+                request.setAttribute("errorMessage", "該当者がありません。再度、検索キーを入力して下さい。");
 
             } 
+            // 最大出力件数は99件なので、100件以上なら該当者が多すぎであることのメッセージを出力
+            else if (results.size() >= 100) {
+                request.setAttribute("errorMessage","該当者が多過ぎます。再度、検索キーを入力して下さい。");
+            } 
+            // 検索結果が99件以内の場合、通常出力
             else 
             {
                 request.setAttribute("searchResults", results);
