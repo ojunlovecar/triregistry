@@ -57,14 +57,19 @@ public class SubMenuServlet extends HttpServlet {
             }
         }
 
-        if (item.isSubMenu()) 
-        {
+        // サブメニューの場合は、従来どおり遷移する
+        if (item.isSubMenu()) {
             resp.sendRedirect(req.getContextPath() + "/submenu?id=" + item.getTargetMenuId());
+            return;
         }
-        else 
-        {
-            // TODO: 個人検索、出生届入力などの実画面ができたら、ここで画面ごとのサーブレットへ振り分ける
-            MenuSupport.renderNotImplemented(req, resp, menu, item);
+
+        // 個人検索の場合
+        if ("search".equals(menu.getId()) && item.getNumber() == 1) {
+            resp.sendRedirect(req.getContextPath() + "/kojin-search");
+            return;
         }
+
+        // それ以外は未実装画面を表示
+        MenuSupport.renderNotImplemented(req, resp, menu, item);
     }
 }
