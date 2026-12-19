@@ -11,12 +11,13 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.time.*;
 
 /**
  *
  * @author okjun
  */
-@WebServlet(name = "KojinSearchServlet", urlPatterns = {"/KojinSearchServlet"})
+@WebServlet("/kojin-search")
 public class KojinSearchServlet extends HttpServlet {
 
     /**
@@ -28,8 +29,8 @@ public class KojinSearchServlet extends HttpServlet {
      * @throws ServletException if a servlet-specific error occurs
      * @throws IOException if an I/O error occurs
      */
-    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void processRequest(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
+    {
         response.setContentType("text/html;charset=UTF-8");
         try (PrintWriter out = response.getWriter()) {
             /* TODO output your page here. You may use following sample code. */
@@ -55,9 +56,10 @@ public class KojinSearchServlet extends HttpServlet {
      * @throws IOException if an I/O error occurs
      */
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        processRequest(request, response);
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
+    {
+        request.setAttribute("systemDate",LocalDate.now().toString());
+        request.getRequestDispatcher("/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
     }
 
     /**
@@ -69,9 +71,11 @@ public class KojinSearchServlet extends HttpServlet {
      * @throws IOException if an I/O error occurs
      */
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        processRequest(request, response);
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
+    {
+        request.setCharacterEncoding("UTF-8");
+        request.setAttribute("systemDate",LocalDate.now().toString());
+        request.getRequestDispatcher("/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
     }
 
     /**
@@ -80,7 +84,8 @@ public class KojinSearchServlet extends HttpServlet {
      * @return a String containing servlet description
      */
     @Override
-    public String getServletInfo() {
+    public String getServletInfo() 
+    {
         return "Short description";
     }// </editor-fold>
 
