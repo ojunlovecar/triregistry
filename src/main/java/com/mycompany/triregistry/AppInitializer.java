@@ -12,6 +12,8 @@ import com.mycompany.triregistry.security.LoginService;
 import com.mycompany.triregistry.security.MySqlOperatorRepository;
 import com.mycompany.triregistry.search.KojinSearchRepository;
 import com.mycompany.triregistry.search.MySqlKojinSearchRepository;
+import com.mycompany.triregistry.search.KosekiMemberRepository;
+import com.mycompany.triregistry.search.MySqlKosekiMemberRepository;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
@@ -23,6 +25,7 @@ public class AppInitializer implements ServletContextListener {
     public static final String LOGIN_SERVICE = "loginService";
     public static final String DATA_SOURCE = "dataSource";
     public static final String KOJIN_SEARCH_REPOSITORY = "kojinSearchRepository";
+    public static final String KOSEKI_MEMBER_REPOSITORY = "kosekiMemberRepository";
     
     @Override
     public void contextInitialized(ServletContextEvent sce) 
@@ -44,6 +47,9 @@ public class AppInitializer implements ServletContextListener {
             KojinSearchRepository kojinSearchRepository= new MySqlKojinSearchRepository(dataSource);
             ctx.setAttribute(KOJIN_SEARCH_REPOSITORY, kojinSearchRepository);
 
+            KosekiMemberRepository kosekiMemberRepository = new MySqlKosekiMemberRepository(dataSource);
+            ctx.setAttribute(KOSEKI_MEMBER_REPOSITORY,kosekiMemberRepository);
+            
             LoginService service = new LoginService(new MySqlOperatorRepository(dataSource),maxFailures, Duration.ofMinutes(lockMinutes), Clock.systemUTC());
             ctx.setAttribute(LOGIN_SERVICE, service);
         }
