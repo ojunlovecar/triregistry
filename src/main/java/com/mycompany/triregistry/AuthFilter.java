@@ -17,7 +17,7 @@ import jakarta.servlet.http.HttpSession;
 import com.mycompany.triregistry.security.Operator;
 
 /** ログインしていない場合、業務選択・サブメニューへのアクセスをログイン画面へ戻す。 */
-@WebFilter({"/menu", "/submenu", "/screen"})
+@WebFilter({"/menu", "/submenu", "/screen", "/kojin-search"})
 public class AuthFilter implements Filter 
 {
     /** セッションに格納するログイン中の操作者(Operator)。 */

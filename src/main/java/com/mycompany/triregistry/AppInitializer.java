@@ -19,6 +19,7 @@ import javax.sql.DataSource;
 public class AppInitializer implements ServletContextListener {
 
     public static final String LOGIN_SERVICE = "loginService";
+    public static final String DATA_SOURCE = "dataSource";
 
     @Override
     public void contextInitialized(ServletContextEvent sce) 
@@ -35,6 +36,7 @@ public class AppInitializer implements ServletContextListener {
                 jndiName = "java:comp/env/jdbc/MasterDb";
             }
             DataSource dataSource = (DataSource) new InitialContext().lookup(jndiName);
+            ctx.setAttribute(DATA_SOURCE, dataSource);
 
             LoginService service = new LoginService(new MySqlOperatorRepository(dataSource),maxFailures, Duration.ofMinutes(lockMinutes), Clock.systemUTC());
             ctx.setAttribute(LOGIN_SERVICE, service);
