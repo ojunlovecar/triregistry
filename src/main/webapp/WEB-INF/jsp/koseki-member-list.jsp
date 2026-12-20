@@ -12,6 +12,134 @@
     <head>
         <meta charset="UTF-8">
         <title>戸籍構成員一覧</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                padding: 30px;
+                font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+                background-color: #f3f6fa;
+                color: #333;
+            }
+
+            .container {
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+
+            h1 {
+                margin-bottom: 10px;
+                padding-bottom: 15px;
+                border-bottom: 3px solid #315b85;
+                color: #234568;
+                font-size: 28px;
+            }
+
+            h2 {
+                margin-top: 30px;
+                margin-bottom: 15px;
+                padding-left: 12px;
+                border-left: 5px solid #315b85;
+                color: #315b85;
+                font-size: 20px;
+            }
+
+            .koseki-number {
+                margin-bottom: 25px;
+                color: #555;
+                font-size: 15px;
+            }
+
+            .card {
+                margin-bottom: 25px;
+                padding: 22px;
+                border: 1px solid #e0e6ed;
+                border-radius: 8px;
+                background-color: #fff;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background-color: #fff;
+            }
+
+            .info-table th,
+            .info-table td {
+                padding: 12px 16px;
+                border: 1px solid #dce3eb;
+                text-align: left;
+            }
+
+            .info-table th {
+                width: 160px;
+                background-color: #edf2f7;
+                color: #34495e;
+                font-weight: 600;
+            }
+
+            .info-table td {
+                background-color: #fff;
+            }
+
+            .member-table th,
+            .member-table td {
+                padding: 13px 15px;
+                border: 1px solid #dce3eb;
+                text-align: center;
+            }
+
+            .member-table thead th {
+                background-color: #315b85;
+                color: #fff;
+                font-weight: 600;
+            }
+
+            .member-table tbody tr:nth-child(even) {
+                background-color: #f5f8fb;
+            }
+
+            .member-table tbody tr:hover {
+                background-color: #eaf2fa;
+            }
+
+            .member-table td:nth-child(2) {
+                text-align: left;
+            }
+
+            .empty-message {
+                padding: 20px;
+                border: 1px solid #e0e6ed;
+                border-radius: 6px;
+                background-color: #fff;
+                color: #777;
+                text-align: center;
+            }
+
+            @media (max-width: 600px) {
+                body {
+                    padding: 15px;
+                }
+
+                h1 {
+                    font-size: 23px;
+                }
+
+                .card {
+                    padding: 12px;
+                    overflow-x: auto;
+                }
+
+                .info-table,
+                .member-table {
+                    min-width: 500px;
+                }
+            }
+        </style>
     </head>
     <body>
         <h1>戸籍構成員一覧</h1>
