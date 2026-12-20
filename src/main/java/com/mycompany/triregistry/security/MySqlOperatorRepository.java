@@ -42,49 +42,56 @@ public final class MySqlOperatorRepository implements OperatorRepository
             return null;
         }
             
-        try 
+        try (Connection con = dataSource.getConnection();
+            PreparedStatement ps = con.prepareStatement(SELECT_SQL))
         {
-            Connection con = dataSource.getConnection();
-            PreparedStatement ps = con.prepareStatement(SELECT_SQL);
-            ps.setString(1, operatorId);
-            ResultSet rs = ps.executeQuery();
-            if (!rs.next()) 
-            {
-                return null;
-            }
             
-            return toOperator(rs);
+            ps.setString(1, operatorId);
+            
+            try(ResultSet rs = ps.executeQuery())
+            {
+                if (!rs.next()) 
+                {
+                    return null;
+                }
 
-        } catch (SQLException ex) {
+                return toOperator(rs);
+            }
+
+        }
+        catch (SQLException ex) 
+        {
             throw new IllegalStateException("職員情報の取得に失敗しました", ex);
         }
     }
 
     @Override
     public boolean verifyPassword(String operatorId, String password) {
-        if (operatorId == null || operatorId.isEmpty() || password == null) return false;
+        if (operatorId == null || operatorId.isEmpty() || password == null) 
+        {
+            return false;
+        }    
 
         try 
         {
             Connection con = dataSource.getConnection();
             PreparedStatement ps = con.prepareStatement("SELECT password_hash FROM master_db.shokuin WHERE shokuin_no = ?");
             ps.setString(1, operatorId);
-            ResultSet rs = ps.executeQuery();
             
-            if (!rs.next()) 
+            try(ResultSet rs = ps.executeQuery())
             {
-                // 存在しないIDについてもPBKDF2を実行し、ID有無による時間差を抑える。
-                PasswordHash.verify(password, DUMMY_HASH);
-                return false;
+                if (!rs.next()) 
+                {
+                    // 存在しないIDについてもPBKDF2を実行し、ID有無による時間差を抑える。
+                    PasswordHash.verify(password, DUMMY_HASH);
+                    return false;
+                }
+
+                String encoded = rs.getString("password_hash");
+
+                // パスワード照合
+                return PasswordHash.verify(password, encoded);
             }
-            
-            String encoded = rs.getString("password_hash");
-
-            // パスワード照合
-            boolean matched = PasswordHash.verify(password, encoded);
-
-            return matched;
-            
         } 
         catch (SQLException ex) 
         {

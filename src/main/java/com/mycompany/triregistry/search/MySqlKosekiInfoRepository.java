@@ -39,30 +39,31 @@ public class MySqlKosekiInfoRepository implements KosekiInfoRepository
                 WHERE koseki_no = ?
                 """;
 
-        try
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql))
         {
-            Connection conn = dataSource.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setString(1, kosekiNo);
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) 
-            {
-                Number kirokuCount =(Number) rs.getObject("kiroku_count");
-                Number zaisekiCount =(Number) rs.getObject("zaiseki_count");
-                
-                return new KosekiInfo
-                (
-                        rs.getString("koseki_no"),
-                        rs.getString("hensei_date"),
-                        rs.getString("shojo_date"),
-                        kirokuCount == null ? null : kirokuCount.intValue(),
-                        zaisekiCount == null ? null : zaisekiCount.intValue(),
-                        rs.getString("honseki"),
-                        rs.getString("hittosha_name")
-                );
-            }
             
+            ps.setString(1, kosekiNo);
+            
+            try(ResultSet rs = ps.executeQuery())
+            {
+                if (rs.next()) 
+                {
+                    Number kirokuCount =(Number) rs.getObject("kiroku_count");
+                    Number zaisekiCount =(Number) rs.getObject("zaiseki_count");
+
+                    return new KosekiInfo
+                    (
+                            rs.getString("koseki_no"),
+                            rs.getString("hensei_date"),
+                            rs.getString("shojo_date"),
+                            kirokuCount == null ? null : kirokuCount.intValue(),
+                            zaisekiCount == null ? null : zaisekiCount.intValue(),
+                            rs.getString("honseki"),
+                            rs.getString("hittosha_name")
+                    );
+                }
+            } 
         }
         catch (SQLException e) 
         {
