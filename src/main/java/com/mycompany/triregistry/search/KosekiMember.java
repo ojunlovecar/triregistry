@@ -65,7 +65,7 @@ public class KosekiMember
         return birthDate;
     }
     
-    //月又は日が1桁の場合、0を外す(例:01→1)
+    //生年月日の月又は日が1桁の場合、0を外す(例:01→1)
     public String getBirthDateDisplay() 
     {
         if (birthDate == null || !birthDate.matches("\\d{8}")) 
@@ -81,6 +81,20 @@ public class KosekiMember
 
     public String getJosekiDate() {
         return josekiDate;
+    }
+    
+    //除籍日の月又は日が1桁の場合、0を外す(例:01→1)
+    public String getJosekiDateDisplay() 
+    {
+        if (josekiDate == null || !josekiDate.matches("\\d{8}")) 
+        {
+            return josekiDate == null ? "" : josekiDate;
+        }
+
+        int month = Integer.parseInt(josekiDate.substring(4, 6));
+        int day = Integer.parseInt(josekiDate.substring(6, 8));
+
+        return josekiDate.substring(0, 4) + "年"+ month + "月"+ day + "日";
     }
 
     public String getFuboZokugaraCode() {

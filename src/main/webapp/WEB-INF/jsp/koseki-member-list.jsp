@@ -190,7 +190,7 @@
                         <td><c:out value="${status.count}" /></td>
                         <td><c:out value="${member.kanjiName}" /></td>
                         <td><c:out value="${member.birthDateDisplay}" /></td>
-                        <td><c:out value="${member.josekiDate}" /></td>
+                        <td><c:out value="${member.josekiDateDisplay}" /></td>
                     </tr>
                 </c:forEach>
             </tbody>
