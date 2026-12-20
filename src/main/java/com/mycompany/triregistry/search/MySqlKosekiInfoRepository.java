@@ -51,12 +51,13 @@ public class MySqlKosekiInfoRepository implements KosekiInfoRepository
                 Number kirokuCount =(Number) rs.getObject("kiroku_count");
                 Number zaisekiCount =(Number) rs.getObject("zaiseki_count");
                 
-                return new KosekiInfo(
+                return new KosekiInfo
+                (
                         rs.getString("koseki_no"),
                         rs.getString("hensei_date"),
                         rs.getString("shojo_date"),
-                        (Integer) rs.getObject("kiroku_count"),
-                        (Integer) rs.getObject("zaiseki_count"),
+                        kirokuCount == null ? null : kirokuCount.intValue(),
+                        zaisekiCount == null ? null : zaisekiCount.intValue(),
                         rs.getString("honseki"),
                         rs.getString("hittosha_name")
                 );
