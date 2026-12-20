@@ -182,6 +182,8 @@
                     <th>氏名</th>
                     <th>生年月日</th>
                     <th>除籍日</th>
+                    <th>父母との続柄</th>
+                    <th>養父母との続柄</th>
                 </tr>
             </thead>
             <tbody>
@@ -191,6 +193,8 @@
                         <td><c:out value="${member.kanjiName}" /></td>
                         <td><c:out value="${member.birthDateDisplay}" /></td>
                         <td><c:out value="${member.josekiDateDisplay}" /></td>
+                        <td><c:out value="${member.fuboZokugaraCode}" /></td>
+                        <td><c:out value="${member.yoFuboZokugaraCode}" /></td>
                     </tr>
                 </c:forEach>
             </tbody>
