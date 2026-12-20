@@ -64,6 +64,20 @@ public class KosekiMember
     public String getBirthDate() {
         return birthDate;
     }
+    
+    //月又は日が1桁の場合、0を外す(例:01→1)
+    public String getBirthDateDisplay() 
+    {
+        if (birthDate == null || !birthDate.matches("\\d{8}")) 
+        {
+            return birthDate == null ? "" : birthDate;
+        }
+
+            int month = Integer.parseInt(birthDate.substring(4, 6));
+            int day = Integer.parseInt(birthDate.substring(6, 8));
+
+        return birthDate.substring(0, 4) + "年"+ month + "月"+ day + "日";
+    }
 
     public String getJosekiDate() {
         return josekiDate;
