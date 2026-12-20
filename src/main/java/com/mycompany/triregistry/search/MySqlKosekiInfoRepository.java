@@ -39,10 +39,9 @@ public class MySqlKosekiInfoRepository implements KosekiInfoRepository
                 WHERE koseki_no = ?
                 """;
 
-        try
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql))
         {
-            Connection conn = dataSource.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql);
             ps.setString(1, kosekiNo);
             ResultSet rs = ps.executeQuery();
 
