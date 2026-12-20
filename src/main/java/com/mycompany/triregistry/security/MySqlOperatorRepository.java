@@ -45,7 +45,6 @@ public final class MySqlOperatorRepository implements OperatorRepository
         try (Connection con = dataSource.getConnection();
             PreparedStatement ps = con.prepareStatement(SELECT_SQL))
         {
-            
             ps.setString(1, operatorId);
             
             try(ResultSet rs = ps.executeQuery())
@@ -72,10 +71,9 @@ public final class MySqlOperatorRepository implements OperatorRepository
             return false;
         }    
 
-        try 
+        try(Connection con = dataSource.getConnection();
+            PreparedStatement ps = con.prepareStatement("SELECT password_hash FROM master_db.shokuin WHERE shokuin_no = ?"))
         {
-            Connection con = dataSource.getConnection();
-            PreparedStatement ps = con.prepareStatement("SELECT password_hash FROM master_db.shokuin WHERE shokuin_no = ?");
             ps.setString(1, operatorId);
             
             try(ResultSet rs = ps.executeQuery())
