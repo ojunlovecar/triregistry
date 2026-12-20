@@ -45,10 +45,27 @@ public class KosekiMemberServlet extends HttpServlet
 
         KosekiMemberRepository repository= (KosekiMemberRepository) getServletContext().getAttribute(AppInitializer.KOSEKI_MEMBER_REPOSITORY );
 
+        // 戸籍構成員を取得
         List<KosekiMember> members= repository.findByKosekiNo(kosekiNo);
 
+        // 戸籍情報を取得
+        KosekiInfoRepository kosekiInfoRepository
+                = (KosekiInfoRepository) getServletContext().getAttribute(AppInitializer.KOSEKI_INFO_REPOSITORY);
+
+        KosekiInfo kosekiInfo= kosekiInfoRepository.findByKosekiNo(kosekiNo);
+
+        if (kosekiInfo == null) 
+        {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND,"指定された戸籍が見つかりません。");
+            
+            //戸籍番号を指定して戸籍情報を1件も見つからなかったら、値なしで返す。
+            return;
+        }
+
+        
         request.setAttribute("kosekiNo", kosekiNo);
         request.setAttribute("members", members);
+        request.setAttribute("kosekiInfo", kosekiInfo);
 
         request.getRequestDispatcher("/WEB-INF/jsp/koseki-member-list.jsp").forward(request, response);
     }

@@ -14,12 +14,38 @@
         <title>戸籍構成員一覧</title>
     </head>
     <body>
-
         <h1>戸籍構成員一覧</h1>
-
         <p>
             戸籍番号：<c:out value="${kosekiNo}" />
         </p>
+        
+        <h2>戸籍情報</h2>
+        <table border="1">
+            <tr>
+                <th>編製日</th>
+                <td><c:out value="${kosekiInfo.henseiDate}" /></td>
+            </tr>
+            <tr>
+                <th>消除日</th>
+                <td><c:out value="${kosekiInfo.shojoDate}" /></td>
+            </tr>
+            <tr>
+                <th>記録数</th>
+                <td><c:out value="${kosekiInfo.kirokuCount}" /></td>
+            </tr>
+            <tr>
+                <th>在籍数</th>
+                <td><c:out value="${kosekiInfo.zaisekiCount}" /></td>
+            </tr>
+            <tr>
+                <th>本籍</th>
+                <td><c:out value="${kosekiInfo.honseki}" /></td>
+            </tr>
+            <tr>
+                <th>筆頭者</th>
+                <td><c:out value="${kosekiInfo.hittoshaName}" /></td>
+            </tr>
+        </table>
 
         <table border="1">
             <thead>

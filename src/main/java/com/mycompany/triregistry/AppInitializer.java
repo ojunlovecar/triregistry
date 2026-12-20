@@ -7,13 +7,14 @@ import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
-
 import com.mycompany.triregistry.security.LoginService;
 import com.mycompany.triregistry.security.MySqlOperatorRepository;
 import com.mycompany.triregistry.search.KojinSearchRepository;
 import com.mycompany.triregistry.search.MySqlKojinSearchRepository;
 import com.mycompany.triregistry.search.KosekiMemberRepository;
 import com.mycompany.triregistry.search.MySqlKosekiMemberRepository;
+import com.mycompany.triregistry.search.KosekiInfoRepository;
+import com.mycompany.triregistry.search.MySqlKosekiInfoRepository;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
@@ -26,6 +27,7 @@ public class AppInitializer implements ServletContextListener {
     public static final String DATA_SOURCE = "dataSource";
     public static final String KOJIN_SEARCH_REPOSITORY = "kojinSearchRepository";
     public static final String KOSEKI_MEMBER_REPOSITORY = "kosekiMemberRepository";
+    public static final String KOSEKI_INFO_REPOSITORY = "kosekiInfoRepository";
     
     @Override
     public void contextInitialized(ServletContextEvent sce) 
@@ -49,6 +51,9 @@ public class AppInitializer implements ServletContextListener {
 
             KosekiMemberRepository kosekiMemberRepository = new MySqlKosekiMemberRepository(dataSource);
             ctx.setAttribute(KOSEKI_MEMBER_REPOSITORY,kosekiMemberRepository);
+            
+            KosekiInfoRepository kosekiInfoRepository = new MySqlKosekiInfoRepository(dataSource);
+            ctx.setAttribute(KOSEKI_INFO_REPOSITORY,kosekiInfoRepository);
             
             LoginService service = new LoginService(new MySqlOperatorRepository(dataSource),maxFailures, Duration.ofMinutes(lockMinutes), Clock.systemUTC());
             ctx.setAttribute(LOGIN_SERVICE, service);
