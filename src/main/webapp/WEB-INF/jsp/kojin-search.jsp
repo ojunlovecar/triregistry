@@ -87,7 +87,6 @@
         </div>
 
         <form method="post" action="${ctx}/kojin-search" autocomplete="off">
-
             <div class="search-area">
                 <table class="search-table">
                     <tbody>
@@ -159,7 +158,11 @@
                     <c:forEach var="result" items="${searchResults}">
                         <tr>
                             <td><c:out value="${result.kojinNo}" /></td>
-                            <td><c:out value="${result.kosekiNo}" /></td>
+                            <td>
+                                    <a href="${ctx}/koseki-member-list?kosekiNo=${result.kosekiNo}">
+                                        <c:out value="${result.kosekiNo}" />
+                                    </a>
+                            </td>
                             <td><c:out value="${result.furigana}" /></td>
                             <td><c:out value="${result.kanjiName}" /></td>
                             <td><c:out value="${result.birthDate}" /></td>

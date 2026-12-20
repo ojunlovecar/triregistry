@@ -35,11 +35,9 @@ public class KosekiMemberServlet extends HttpServlet
     {
         String kosekiNo = request.getParameter("kosekiNo");
 
-        if (kosekiNo == null || kosekiNo.trim().isEmpty()) {
-            response.sendError(
-                    HttpServletResponse.SC_BAD_REQUEST,
-                    "戸籍番号が指定されていません。"
-            );
+        if (kosekiNo == null || kosekiNo.trim().isEmpty()) 
+        {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,"戸籍番号が指定されていません。");
             return;
         }
 

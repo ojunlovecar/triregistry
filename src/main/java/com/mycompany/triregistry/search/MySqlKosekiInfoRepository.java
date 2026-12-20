@@ -35,7 +35,7 @@ public class MySqlKosekiInfoRepository implements KosekiInfoRepository
                     zaiseki_count,
                     honseki,
                     hittosha_name
-                FROM koseki_tokutei
+                FROM koseki_db.koseki_tokutei
                 WHERE koseki_no = ?
                 """;
 

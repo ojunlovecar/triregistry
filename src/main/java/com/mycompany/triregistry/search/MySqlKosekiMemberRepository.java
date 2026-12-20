@@ -31,27 +31,27 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
         List<KosekiMember> members = new ArrayList<>();
 
         String sql =
-                "SELECT "
-                + "kt.kojin_no, "
-                + "kt.koseki_kiroku_jun_no, "
-                + "sh.kanji_name, "
-                + "sh.furigana, "
-                + "kt.birth_date, "
-                + "kt.joseki_date, "
-                + "kt.fubo_zokugara_code, "
-                + "kt.yo_fubo_zokugara_code, "
-                + "kt.hittosha_kbn, "
-                + "kt.haigusha_kbn "
-                + "FROM kojin_tokutei kt "
-                + "LEFT JOIN kojin_shimei sh "
-                + "ON sh.kojin_no = kt.kojin_no "
-                + "AND sh.rireki_no = ( "
-                + "    SELECT MAX(sh2.rireki_no) "
-                + "    FROM kojin_shimei sh2 "
-                + "    WHERE sh2.kojin_no = kt.kojin_no "
-                + ") "
-                + "WHERE kt.koseki_no = ? "
-                + "ORDER BY kt.koseki_kiroku_jun_no";
+            "SELECT "
+            + "kt.kojin_no, "
+            + "kt.koseki_kiroku_jun_no, "
+            + "sh.kanji_name, "
+            + "sh.furigana, "
+            + "kt.birth_date, "
+            + "kt.joseki_date, "
+            + "kt.fubo_zokugara_code, "
+            + "kt.yo_fubo_zokugara_code, "
+            + "kt.hittosha_kbn, "
+            + "kt.haigusha_kbn "
+            + "FROM koseki_db.kojin_tokutei kt "
+            + "LEFT JOIN koseki_db.kojin_shimei sh "
+            + "ON sh.kojin_no = kt.kojin_no "
+            + "AND sh.rireki_no = ( "
+            + "    SELECT MAX(sh2.rireki_no) "
+            + "    FROM koseki_db.kojin_shimei sh2 "
+            + "    WHERE sh2.kojin_no = kt.kojin_no "
+            + ") "
+            + "WHERE kt.koseki_no = ? "
+            + "ORDER BY kt.koseki_kiroku_jun_no";
 
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
