@@ -20,20 +20,20 @@
         <style>
             .result-area {
                 margin: 24px 0;
-                overflow-x: auto;
             }
 
             .result-table {
                 width: 100%;
+                table-layout: fixed;
                 border-collapse: collapse;
-                white-space: nowrap;
             }
 
             .result-table th,
             .result-table td {
-                padding: 10px;
+                padding: 8px;
                 border: 1px solid var(--border);
                 text-align: left;
+                overflow-wrap: anywhere;
             }
 
             .result-table th {

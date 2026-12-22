@@ -131,12 +131,21 @@
 
                 .card {
                     padding: 12px;
-                    overflow-x: auto;
                 }
 
                 .info-table,
                 .member-table {
-                    min-width: 500px;
+                    width: 100%;
+                    table-layout: fixed;
+                }
+
+                .info-table th,
+                .info-table td,
+                .member-table th,
+                .member-table td {
+                    padding: 6px;
+                    overflow-wrap: anywhere;
+                    font-size: 12px;
                 }
             }
         </style>
