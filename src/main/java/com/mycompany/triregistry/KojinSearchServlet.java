@@ -122,12 +122,6 @@ public class KojinSearchServlet extends HttpServlet {
                 request.getRequestDispatcher("/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
                 return;
             }
-            
-            // 検索条件をセッションに保存
-            request.getSession().setAttribute("lastKojinSearchCondition",condition);
-            
-            // 検索条件をセッションに保存
-            request.getSession().setAttribute("lastKojinSearchCondition",condition);
 
             // 本籍地の選択コードも保存
             request.getSession().setAttribute("lastTodofukenCode",request.getParameter("todofukenCode"));
