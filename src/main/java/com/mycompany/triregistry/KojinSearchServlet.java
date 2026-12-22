@@ -122,10 +122,9 @@ public class KojinSearchServlet extends HttpServlet {
             // 個人検索を実行
             List<KojinSearchResult> results = repository.search(condition);
 
-            if (results.size() == 0) 
+            if (results.isEmpty()) 
             {
                 request.setAttribute("errorMessage", "該当者がありません。再度、検索キーを入力して下さい。");
-
             } 
             // 最大出力件数は99件なので、100件以上なら該当者が多すぎであることのメッセージを出力
             else if (results.size() >= 100) {
@@ -143,7 +142,7 @@ public class KojinSearchServlet extends HttpServlet {
             request.setAttribute("errorMessage","検索処理でエラーが発生しました。管理者に連絡してください。");
         }
         
-        request.getRequestDispatcher("/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/jsp/kojin-search-result.jsp").forward(request, response);
     }
 
     /**
