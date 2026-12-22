@@ -123,6 +123,9 @@ public class KojinSearchServlet extends HttpServlet {
                 return;
             }
 
+            // 検索条件をセッションに保存
+            request.getSession().setAttribute("lastKojinSearchCondition",condition);
+            
             // 本籍地の選択コードも保存
             request.getSession().setAttribute("lastTodofukenCode",request.getParameter("todofukenCode"));
             request.getSession().setAttribute("lastShichosonCode",request.getParameter("shichosonCode"));
