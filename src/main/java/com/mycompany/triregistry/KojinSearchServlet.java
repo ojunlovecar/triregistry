@@ -81,6 +81,7 @@ public class KojinSearchServlet extends HttpServlet {
     {
         request.setCharacterEncoding("UTF-8");
         request.setAttribute("systemDate",LocalDate.now().toString());
+        loadTodofukenList(request);
         
         try
         {
@@ -104,7 +105,6 @@ public class KojinSearchServlet extends HttpServlet {
                     && condition.getHittoshaName().isEmpty()) {
 
                 request.setAttribute("errorMessage","検索条件を1つ以上入力してください。");
-                loadTodofukenList(request);
                 request.getRequestDispatcher("/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
                 return;
             }
