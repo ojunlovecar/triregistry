@@ -51,7 +51,17 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
             + "    WHERE sh2.kojin_no = kt.kojin_no "
             + ") "
             + "WHERE kt.koseki_no = ? "
-            + "ORDER BY kt.koseki_kiroku_jun_no";
+            + "ORDER BY "
+            + "CASE "
+            + "WHEN kt.hittosha_kbn = '1' THEN 1 "
+            + "WHEN kt.haigusha_kbn = '1' THEN 2 "
+            + "ELSE 3 "
+            + "END ASC, "
+            + "CASE "
+            + "WHEN kt.hittosha_kbn = '1' OR kt.haigusha_kbn = '1' THEN '' "
+            + "ELSE kt.birth_date "
+            + "END ASC, "
+            + "kt.koseki_kiroku_jun_no ASC";
 
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -63,8 +73,7 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
                 while (rs.next()) {
 
                     int junNo = rs.getInt("koseki_kiroku_jun_no");
-                    Integer kosekiKirokuJunNo
-                            = rs.wasNull() ? null : junNo;
+                    Integer kosekiKirokuJunNo = rs.wasNull() ? null : junNo;
 
                     KosekiMember member = new KosekiMember(
                             rs.getString("kojin_no"),

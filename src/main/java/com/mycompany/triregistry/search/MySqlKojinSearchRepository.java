@@ -106,8 +106,25 @@ public final class MySqlKojinSearchRepository implements KojinSearchRepository
             parameters.add("%" + condition.getHittoshaName() + "%");
         }
 
-        // 100件まで取得し、100件以上かどうかを判定する
-        sql.append("ORDER BY kt.koseki_no, kt.koseki_kiroku_jun_no ");
+        /*
+         *   100件まで取得し、100件以上かどうかを判定し、99件までは先頭に筆頭者、2番目に配偶者、
+         *   3番目以降は生年月日順で出力
+        */
+        sql.append("""
+        ORDER BY
+            kt.koseki_no ASC,
+            CASE
+                WHEN kt.hittosha_kbn = '1' THEN 1
+                WHEN kt.haigusha_kbn = '1' THEN 2
+                ELSE 3
+            END ASC,
+            CASE
+                WHEN kt.hittosha_kbn = '1'
+                  OR kt.haigusha_kbn = '1' THEN ''
+                ELSE kt.birth_date
+            END ASC,
+            kt.koseki_kiroku_jun_no ASC
+        """);
         sql.append("LIMIT 100");
 
         List<KojinSearchResult> results = new ArrayList<>();

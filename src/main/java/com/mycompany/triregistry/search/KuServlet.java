@@ -18,7 +18,7 @@ import com.mycompany.triregistry.AppInitializer;
  *
  * @author okjun
  */
-@WebServlet(name = "KuServlet", urlPatterns = {"/KuServlet"})
+@WebServlet("/honseki-ku")
 public class KuServlet extends HttpServlet {
 
     /**
