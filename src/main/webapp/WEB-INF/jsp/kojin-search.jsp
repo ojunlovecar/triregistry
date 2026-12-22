@@ -185,107 +185,96 @@
 
         let honseki = "";
 
-        if (todofukenSelect.value && shichosonSelect.value) {
+        if (todofukenSelect.value && shichosonSelect.value) 
+        {
+            const todofukenName =todofukenSelect.options[todofukenSelect.selectedIndex].text;
+            const shichosonName =shichosonSelect.options[shichosonSelect.selectedIndex].text;
+            const kuName = kuSelect.value? kuSelect.options[kuSelect.selectedIndex].text: "";
+            honseki = todofukenName + shichosonName + kuName;
+        }
 
-                const todofukenName =
-                    todofukenSelect.options[
-                        todofukenSelect.selectedIndex
-                    ].text;
-
-                const shichosonName =
-                    shichosonSelect.options[
-                        shichosonSelect.selectedIndex
-                    ].text;
-
-                const kuName = kuSelect.value
-                    ? kuSelect.options[kuSelect.selectedIndex].text
-                    : "";
-
-                honseki = todofukenName + shichosonName + kuName;
+        document.getElementById("honseki").value = honseki;
+            
+    });
+    
+    // 前回の本籍地選択を復元
+    async function restoreHonseki() 
+    {
+            if (!lastTodofukenCode) {
+                return;
             }
 
-            document.getElementById("honseki").value = honseki;
-            
-            // 前回の本籍地選択を復元
-            async function restoreHonseki() {
+            // 都道府県を復元
+            todofukenSelect.value = lastTodofukenCode;
 
-                if (!lastTodofukenCode) {
-                    return;
-                }
+            // 市区町村一覧を取得
+            const shichosonResponse = await fetch(
+                '${pageContext.request.contextPath}/honseki-shichoson'
+                + '?todofukenCode='
+                + encodeURIComponent(lastTodofukenCode)
+            );
 
-                // 都道府県を復元
-                todofukenSelect.value = lastTodofukenCode;
+            if (!shichosonResponse.ok) {
+                throw new Error("市区町村の取得に失敗しました。");
+            }
 
-                // 市区町村一覧を取得
-                const shichosonResponse = await fetch(
-                    '${pageContext.request.contextPath}/honseki-shichoson'
-                    + '?todofukenCode='
-                    + encodeURIComponent(lastTodofukenCode)
-                );
+            const shichosonList = await shichosonResponse.json();
 
-                if (!shichosonResponse.ok) {
-                    throw new Error("市区町村の取得に失敗しました。");
-                }
+            shichosonList.forEach(function (item) {
+                const option = document.createElement("option");
+                option.value = item.shichosonCode;
+                option.textContent =
+                    (item.gunName ? item.gunName : "")
+                    + item.shichosonName;
 
-                const shichosonList = await shichosonResponse.json();
+                shichosonSelect.appendChild(option);
+            });
 
-                shichosonList.forEach(function (item) {
+            shichosonSelect.disabled = false;
+
+            // 市区町村を復元
+            shichosonSelect.value = lastShichosonCode;
+
+            if (!lastShichosonCode) {
+                return;
+            }
+
+            // 行政区一覧を取得
+            const kuResponse = await fetch(
+                '${pageContext.request.contextPath}/honseki-ku'
+                + '?shichosonCode='
+                + encodeURIComponent(lastShichosonCode)
+            );
+
+            if (!kuResponse.ok) {
+                throw new Error("行政区の取得に失敗しました。");
+            }
+
+            const kuList = await kuResponse.json();
+
+            if (kuList.length > 0) {
+
+                kuList.forEach(function (item) {
                     const option = document.createElement("option");
-                    option.value = item.shichosonCode;
-                    option.textContent =
-                        (item.gunName ? item.gunName : "")
-                        + item.shichosonName;
+                    option.value = item.kuCode;
+                    option.textContent = item.kuName;
 
-                    shichosonSelect.appendChild(option);
+                    kuSelect.appendChild(option);
                 });
 
-                shichosonSelect.disabled = false;
+                kuSelect.disabled = false;
+                kuSelect.style.display = "";
 
-                // 市区町村を復元
-                shichosonSelect.value = lastShichosonCode;
-
-                if (!lastShichosonCode) {
-                    return;
-                }
-
-                // 行政区一覧を取得
-                const kuResponse = await fetch(
-                    '${pageContext.request.contextPath}/honseki-ku'
-                    + '?shichosonCode='
-                    + encodeURIComponent(lastShichosonCode)
-                );
-
-                if (!kuResponse.ok) {
-                    throw new Error("行政区の取得に失敗しました。");
-                }
-
-                const kuList = await kuResponse.json();
-
-                if (kuList.length > 0) {
-
-                    kuList.forEach(function (item) {
-                        const option = document.createElement("option");
-                        option.value = item.kuCode;
-                        option.textContent = item.kuName;
-
-                        kuSelect.appendChild(option);
-                    });
-
-                    kuSelect.disabled = false;
-                    kuSelect.style.display = "";
-
-                    // 行政区を復元
-                    kuSelect.value = lastKuCode;
-                }
+                // 行政区を復元
+                kuSelect.value = lastKuCode;
             }
+        }
 
-            // 復元処理を実行
-            restoreHonseki().catch(function (error) 
-            {
-                console.error(error);
-            });
+        // 復元処理を実行
+        restoreHonseki().catch(function (error) 
+        {
+            console.error(error);
         });
-
     });
     </script>
 
