@@ -205,7 +205,10 @@
     });
     </script>
 
-    <body>
+    <body
+        data-todofuken-code="<c:out value='${lastTodofukenCode}'/>"
+        data-shichoson-code="<c:out value='${lastShichosonCode}'/>"
+        data-ku-code="<c:out value='${lastKuCode}'/>">
     <main class="screen">
         <header class="screen-header">
             <span class="screen-id">KOJIN-SEARCH</span>
@@ -228,16 +231,33 @@
                         <tr>
                             <th>振り仮名</th>
                             <td>
-                                姓<input type="text" name="furiganaLast" class="name-input" maxlength="100">
-                                名<input type="text" name="furiganaFirst" class="name-input" maxlength="100">
+                                姓<input type="text"
+                                         name="furiganaLast"
+                                         class="name-input"
+                                         maxlength="100"
+                                         value="<c:out value='${searchCondition.furiganaLast}'/>">
+
+                                名<input type="text"
+                                         name="furiganaFirst"
+                                         class="name-input"
+                                         maxlength="100"
+                                         value="<c:out value='${searchCondition.furiganaFirst}'/>">
                             </td>
                         </tr>
 
                         <tr>
                             <th>漢字氏名</th>
                             <td>
-                                姓<input type="text" name="kanjiLast" class="name-input" maxlength="100">
-                                名<input type="text" name="kanjiFirst" class="name-input" maxlength="100">
+                                姓<input type="text"
+                                    name="kanjiLast"
+                                    class="name-input"
+                                    maxlength="100"
+                                    value="<c:out value='${searchCondition.kanjiLast}'/>">
+                                名<input type="text"
+                                         name="kanjiFirst"
+                                         class="name-input"
+                                         maxlength="100"
+                                         value="<c:out value='${searchCondition.kanjiFirst}'/>">
                             </td>
                         </tr>
 
@@ -267,15 +287,23 @@
                         <tr>
                             <th>生年月日</th>
                             <td>
-                                <input type="date" name="birthDate">
+                                <input type="date" name="birthDate" value="<c:out value='${searchCondition.birthDate}'/>">
                             </td>
                         </tr>
 
                         <tr>
                             <th>筆頭者氏名</th>
                             <td>
-                                姓<input type="text" name="hittoshaLast" class="name-input" maxlength="100">
-                                名<input type="text" name="hittoshaFirst" class="name-input" maxlength="100">
+                                姓<input type="text"
+                                        name="hittoshaLast"
+                                        class="name-input"
+                                        maxlength="100"
+                                        value="<c:out value='${searchCondition.hittoshaLast}'/>">
+                                名<input type="text"
+                                        name="hittoshaFirst"
+                                        class="name-input"
+                                        maxlength="100"
+                                        value="<c:out value='${searchCondition.hittoshaFirst}'/>">
                             </td>
                         </tr>
                     </tbody>

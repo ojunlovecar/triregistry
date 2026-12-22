@@ -65,6 +65,20 @@ public class KojinSearchServlet extends HttpServlet {
     {
             request.setAttribute("systemDate", LocalDate.now().toString());
             loadTodofukenList(request);
+            
+            // 前回の本籍地選択を復元
+            request.setAttribute("lastTodofukenCode",request.getSession().getAttribute("lastTodofukenCode"));
+            request.setAttribute("lastShichosonCode",request.getSession().getAttribute("lastShichosonCode"));
+            request.setAttribute("lastKuCode",request.getSession().getAttribute("lastKuCode"));
+            
+            // 前回の検索条件を復元
+            Object lastCondition = request.getSession().getAttribute("lastKojinSearchCondition");
+
+            if (lastCondition != null) 
+            {
+                request.setAttribute("searchCondition", lastCondition);
+            }
+            
             request.getRequestDispatcher("/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
     }
 
@@ -109,14 +123,23 @@ public class KojinSearchServlet extends HttpServlet {
                 return;
             }
             
+            // 検索条件をセッションに保存
+            request.getSession().setAttribute("lastKojinSearchCondition",condition);
+            
+            // 検索条件をセッションに保存
+            request.getSession().setAttribute("lastKojinSearchCondition",condition);
+
+            // 本籍地の選択コードも保存
+            request.getSession().setAttribute("lastTodofukenCode",request.getParameter("todofukenCode"));
+            request.getSession().setAttribute("lastShichosonCode",request.getParameter("shichosonCode"));
+            request.getSession().setAttribute("lastKuCode",request.getParameter("kuCode"));
 
             // Repositoryを取得
             KojinSearchRepository repository= (KojinSearchRepository) getServletContext().getAttribute(AppInitializer.KOJIN_SEARCH_REPOSITORY);
 
             if (repository == null) 
             {
-                throw new IllegalStateException(
-                        "検索Repositoryが登録されていません");
+                throw new IllegalStateException("検索Repositoryが登録されていません");
             }
 
             // 個人検索を実行
@@ -127,7 +150,8 @@ public class KojinSearchServlet extends HttpServlet {
                 request.setAttribute("errorMessage", "該当者がありません。再度、検索キーを入力して下さい。");
             } 
             // 最大出力件数は99件なので、100件以上なら該当者が多すぎであることのメッセージを出力
-            else if (results.size() >= 100) {
+            else if (results.size() >= 100) 
+            {
                 request.setAttribute("errorMessage","該当者が多過ぎます。再度、検索キーを入力して下さい。");
             } 
             // 検索結果が99件以内の場合、通常出力
@@ -163,7 +187,8 @@ public class KojinSearchServlet extends HttpServlet {
 
         HonsekiRepository repository= (HonsekiRepository) getServletContext().getAttribute(AppInitializer.HONSEKI_REPOSITORY);
 
-        if (repository == null) {
+        if (repository == null) 
+        {
             throw new IllegalStateException("本籍地Repositoryが登録されていません。");
         }
 
