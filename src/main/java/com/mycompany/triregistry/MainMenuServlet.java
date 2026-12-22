@@ -9,7 +9,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
+import jakarta.servlet.http.HttpSession;
 import com.mycompany.triregistry.model.Menu;
 import com.mycompany.triregistry.model.MenuItem;
 import com.mycompany.triregistry.model.MenuRepository;
@@ -27,6 +27,18 @@ public class MainMenuServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException
     {
+        // 個人検索の状態を初期化
+        HttpSession session = req.getSession(false);
+
+        if (session != null) {
+            session.removeAttribute("lastKojinSearchCondition");
+            session.removeAttribute("lastTodofukenCode");
+            session.removeAttribute("lastShichosonCode");
+            session.removeAttribute("lastKuCode");
+            session.removeAttribute("lastKojinSearchResults");
+            session.removeAttribute("lastKojinSearchError");
+        }
+
         MenuSupport.render(req, resp, MenuRepository.find(MenuRepository.MAIN), null);
     }
 

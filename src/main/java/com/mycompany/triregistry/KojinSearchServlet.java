@@ -11,6 +11,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.time.*;
 import java.util.List;
 import com.mycompany.triregistry.search.KojinSearchCondition;
@@ -64,6 +65,19 @@ public class KojinSearchServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
     {
             request.setAttribute("systemDate", LocalDate.now().toString());
+            
+                // 検索結果画面の表示要求
+                if ("result".equals(request.getParameter("view"))) 
+                {
+                    HttpSession session = request.getSession();
+                    request.setAttribute("searchResults",session.getAttribute("lastKojinSearchResults"));
+                    request.setAttribute("errorMessage",session.getAttribute("lastKojinSearchError"));
+
+                    request.getRequestDispatcher("/WEB-INF/jsp/kojin-search-result.jsp").forward(request, response);
+
+                    return;
+                }
+            
             loadTodofukenList(request);
             
             // 前回の本籍地選択を復元
@@ -163,7 +177,32 @@ public class KojinSearchServlet extends HttpServlet {
             request.setAttribute("errorMessage","検索処理でエラーが発生しました。管理者に連絡してください。");
         }
         
-        request.getRequestDispatcher("/WEB-INF/jsp/kojin-search-result.jsp").forward(request, response);
+        HttpSession session = request.getSession();
+
+        // 検索結果をセッションに保存
+        Object searchResults = request.getAttribute("searchResults");
+        Object errorMessage = request.getAttribute("errorMessage");
+
+        if (searchResults != null) 
+        {
+            session.setAttribute("lastKojinSearchResults", searchResults);
+        } 
+        else 
+        {
+            session.removeAttribute("lastKojinSearchResults");
+        }
+
+        if (errorMessage != null) 
+        {
+            session.setAttribute("lastKojinSearchError", errorMessage);
+        } 
+        else 
+        {
+            session.removeAttribute("lastKojinSearchError");
+        }
+
+        // POST後はGETにリダイレクト
+        response.sendRedirect(request.getContextPath() + "/kojin-search?view=result");
     }
 
     /**
