@@ -69,6 +69,141 @@
             }
         </style>
     </head>
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const todofukenSelect = document.getElementById("todofukenCode");
+        const shichosonSelect = document.getElementById("shichosonCode");
+        const kuSelect = document.getElementById("kuCode");
+
+        // 都道府県変更
+        todofukenSelect.addEventListener("change", async function () {
+
+            shichosonSelect.innerHTML =
+                '<option value="">市区町村を選択</option>';
+            shichosonSelect.disabled = true;
+
+            resetKu();
+
+            if (!this.value) {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    '${pageContext.request.contextPath}/honseki-shichoson'
+                    + '?todofukenCode='
+                    + encodeURIComponent(this.value)
+                );
+
+                if (!response.ok) {
+                    throw new Error("市区町村の取得に失敗しました。");
+                }
+
+                const list = await response.json();
+
+                list.forEach(function (item) {
+                    const option = document.createElement("option");
+                    option.value = item.shichosonCode;
+                    option.textContent =
+                        (item.gunName ? item.gunName : "")
+                        + item.shichosonName;
+
+                    shichosonSelect.appendChild(option);
+                });
+
+                shichosonSelect.disabled = false;
+
+            } catch (error) {
+                console.error(error);
+                alert("市区町村の取得に失敗しました。");
+            }
+        });
+
+        // 市区町村変更
+        shichosonSelect.addEventListener("change", async function () {
+
+            resetKu();
+
+            if (!this.value) {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    '${pageContext.request.contextPath}/honseki-ku'
+                    + '?shichosonCode='
+                    + encodeURIComponent(this.value)
+                );
+
+                if (!response.ok) {
+                    throw new Error("行政区の取得に失敗しました。");
+                }
+
+                const list = await response.json();
+
+                // 行政区が存在する場合だけ選択欄を表示
+                if (list.length === 0) {
+                    return;
+                }
+
+                list.forEach(function (item) {
+                    const option = document.createElement("option");
+                    option.value = item.kuCode;
+                    option.textContent = item.kuName;
+
+                    kuSelect.appendChild(option);
+                });
+
+                kuSelect.disabled = false;
+                kuSelect.style.display = "";
+
+            } catch (error) {
+                console.error(error);
+                alert("行政区の取得に失敗しました。");
+            }
+        });
+
+        // 行政区選択欄を初期化
+        function resetKu() {
+            kuSelect.innerHTML =
+                '<option value="">行政区を選択</option>';
+            kuSelect.disabled = true;
+            kuSelect.style.display = "none";
+        }
+        
+            // 検索送信時に本籍地文字列を組み立てる
+    const searchForm = document.querySelector("form");
+
+    searchForm.addEventListener("submit", function () {
+
+        let honseki = "";
+
+        if (todofukenSelect.value && shichosonSelect.value) {
+
+                const todofukenName =
+                    todofukenSelect.options[
+                        todofukenSelect.selectedIndex
+                    ].text;
+
+                const shichosonName =
+                    shichosonSelect.options[
+                        shichosonSelect.selectedIndex
+                    ].text;
+
+                const kuName = kuSelect.value
+                    ? kuSelect.options[kuSelect.selectedIndex].text
+                    : "";
+
+                honseki = todofukenName + shichosonName + kuName;
+            }
+
+            document.getElementById("honseki").value = honseki;
+        });
+
+    });
+    </script>
 
     <body>
     <main class="screen">
@@ -108,10 +243,25 @@
 
                         <tr>
                             <th>本籍地</th>
-                            <td>
-                                <input type="text" name="honseki"
-                                       class="address-input" maxlength="100">
-                            </td>
+                                <td>
+                                    <select name="todofukenCode" id="todofukenCode">
+                                        <option value="">都道府県を選択</option>
+                                        <c:forEach var="todofuken" items="${todofukenList}">
+                                            <option value="${todofuken.todofukenCode}">
+                                                <c:out value="${todofuken.todofukenName}" />
+                                            </option>
+                                        </c:forEach>
+                                    </select>
+                                    
+                                    <select name="shichosonCode" id="shichosonCode" disabled>
+                                        <option value="">市区町村を選択</option>
+                                    </select>
+                                    
+                                    <select name="kuCode" id="kuCode" disabled style="display:none;">
+                                        <option value="">行政区を選択</option>
+                                    </select>
+                                    <input type="hidden" name="honseki" id="honseki">
+                                </td>
                         </tr>
 
                         <tr>
