@@ -12,13 +12,14 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.time.*;
+import java.util.List;
 import com.mycompany.triregistry.search.KojinSearchCondition;
 import com.mycompany.triregistry.search.KojinSearchRepository;
 import com.mycompany.triregistry.search.KojinSearchResult;
-import java.util.List;
+import com.mycompany.triregistry.search.HonsekiRepository;
+import com.mycompany.triregistry.search.Todofuken;
 
 /**
- *
  * @author okjun
  */
 @WebServlet("/kojin-search")
@@ -62,8 +63,9 @@ public class KojinSearchServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
     {
-        request.setAttribute("systemDate",LocalDate.now().toString());
-        request.getRequestDispatcher("/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
+            request.setAttribute("systemDate", LocalDate.now().toString());
+            loadTodofukenList(request);
+            request.getRequestDispatcher("/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
     }
 
     /**
@@ -101,11 +103,9 @@ public class KojinSearchServlet extends HttpServlet {
                     && condition.getBirthDate().isEmpty()
                     && condition.getHittoshaName().isEmpty()) {
 
-                request.setAttribute("errorMessage",
-                        "検索条件を1つ以上入力してください。");
-
-                request.getRequestDispatcher(
-                        "/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
+                request.setAttribute("errorMessage","検索条件を1つ以上入力してください。");
+                loadTodofukenList(request);
+                request.getRequestDispatcher("/WEB-INF/jsp/kojin-search.jsp").forward(request, response);
                 return;
             }
             
@@ -156,5 +156,21 @@ public class KojinSearchServlet extends HttpServlet {
     {
         return "Short description";
     }// </editor-fold>
+    
+    /**
+    * 本籍地選択用の都道府県一覧を取得する。
+    */
+    private void loadTodofukenList(HttpServletRequest request) {
+
+        HonsekiRepository repository= (HonsekiRepository) getServletContext().getAttribute(AppInitializer.HONSEKI_REPOSITORY);
+
+        if (repository == null) {
+            throw new IllegalStateException("本籍地Repositoryが登録されていません。");
+        }
+
+        List<Todofuken> todofukenList = repository.findAllTodofuken();
+
+        request.setAttribute("todofukenList", todofukenList);
+    }
 
 }

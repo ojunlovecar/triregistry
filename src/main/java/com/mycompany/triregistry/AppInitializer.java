@@ -15,19 +15,22 @@ import com.mycompany.triregistry.search.KosekiMemberRepository;
 import com.mycompany.triregistry.search.MySqlKosekiMemberRepository;
 import com.mycompany.triregistry.search.KosekiInfoRepository;
 import com.mycompany.triregistry.search.MySqlKosekiInfoRepository;
+import com.mycompany.triregistry.search.HonsekiRepository;
+import com.mycompany.triregistry.search.MySqlHonsekiRepository;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
 
 /** アプリ起動時に LoginService を ServletContext へ登録する。 */
 @WebListener
-public class AppInitializer implements ServletContextListener {
-
+public class AppInitializer implements ServletContextListener 
+{
     public static final String LOGIN_SERVICE = "loginService";
     public static final String DATA_SOURCE = "dataSource";
     public static final String KOJIN_SEARCH_REPOSITORY = "kojinSearchRepository";
     public static final String KOSEKI_MEMBER_REPOSITORY = "kosekiMemberRepository";
     public static final String KOSEKI_INFO_REPOSITORY = "kosekiInfoRepository";
+    public static final String HONSEKI_REPOSITORY = "honsekiRepository";
     
     @Override
     public void contextInitialized(ServletContextEvent sce) 
@@ -54,6 +57,9 @@ public class AppInitializer implements ServletContextListener {
             
             KosekiInfoRepository kosekiInfoRepository = new MySqlKosekiInfoRepository(dataSource);
             ctx.setAttribute(KOSEKI_INFO_REPOSITORY,kosekiInfoRepository);
+            
+            HonsekiRepository honsekiRepository= new MySqlHonsekiRepository(dataSource);
+            ctx.setAttribute(HONSEKI_REPOSITORY, honsekiRepository);
             
             LoginService service = new LoginService(new MySqlOperatorRepository(dataSource),maxFailures, Duration.ofMinutes(lockMinutes), Clock.systemUTC());
             ctx.setAttribute(LOGIN_SERVICE, service);
