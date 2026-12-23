@@ -49,11 +49,23 @@
                 background: #eef4fa;
             }
 
+            .operator-line {
+                margin: 0;
+                flex: 1;
+            }
+            
+            .operator-actions {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin: 16px 0;
+            }
+
             .navigation {
                 display: flex;
-                justify-content: center;
+                justify-content: flex-end;
                 gap: 16px;
-                margin: 24px 0;
+                margin: 0;
             }
 
             .message {
@@ -74,75 +86,73 @@
     </head>
 
     <body>
-    <main class="screen">
+        <main class="screen">
 
-        <header class="screen-header">
-            <span class="screen-id">KOJIN-SEARCH-RESULT</span>
-            <h1>個人検索結果</h1>
-            <span class="system-date">
-                <c:out value="${systemDate}" />
-            </span>
-        </header>
+            <header class="screen-header">
+                <span class="screen-id">KOJIN-SEARCH-RESULT</span>
+                <h1>個人検索結果</h1>
+                <span class="system-date">
+                    <c:out value="${systemDate}" />
+                </span>
+            </header>
 
-        <div class="operator-line">
-            操作者:
-            <c:out value="${sessionScope.operator.name}" />
-            (<c:out value="${sessionScope.operator.id}" />)
-        </div>
+            <div class="operator-line">
+                操作者:
+                <c:out value="${sessionScope.operator.name}" />
+                (<c:out value="${sessionScope.operator.id}" />)
+                <nav class="header-actions">
+                    <a class="btn" href="${ctx}/kojin-search">戻る（個人検索へ）</a>
+                    <a class="btn" href="${ctx}/menu">業務選択へ</a>
+                </nav>
+            </div>
 
-        <c:choose>
-            <c:when test="${not empty searchResults}">
-                <h2>検索結果一覧</h2>
-                <div class="result-area">
-                    <table class="result-table">
-                        <thead>
-                            <tr>
-                                <th>個人番号</th>
-                                <th>戸籍番号</th>
-                                <th>振り仮名</th>
-                                <th>漢字氏名</th>
-                                <th>生年月日</th>
-                                <th>性別区分</th>
-                                <th>本籍地</th>
-                                <th>筆頭者</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <c:forEach var="result" items="${searchResults}">
+            <c:choose>
+                <c:when test="${not empty searchResults}">
+                    <h2>検索結果一覧</h2>
+                    <div class="result-area">
+                        <table class="result-table">
+                            <thead>
                                 <tr>
-                                    <td><c:out value="${result.kojinNo}" /></td>
-                                    <td>
-                                        <a href="${ctx}/koseki-member-list?kosekiNo=${result.kosekiNo}">
-                                            <c:out value="${result.kosekiNo}" />
-                                        </a>
-                                    </td>
-                                    <td><c:out value="${result.furigana}" /></td>
-                                    <td class="name-cell"><c:out value="${result.kanjiNameDisplay}" /></td>
-                                    <td><c:out value="${result.birthDate}" /></td>
-                                    <td><c:out value="${result.sexKbn}" /></td>
-                                    <td><c:out value="${result.honseki}" /></td>
-                                    <td><c:out value="${result.hittoshaName}" /></td>
+                                    <th>個人番号</th>
+                                    <th>戸籍番号</th>
+                                    <th>振り仮名</th>
+                                    <th>漢字氏名</th>
+                                    <th>生年月日</th>
+                                    <th>性別区分</th>
+                                    <th>本籍地</th>
+                                    <th>筆頭者</th>
                                 </tr>
-                            </c:forEach>
-                        </tbody>
-                    </table>
-                </div>
+                            </thead>
 
-            </c:when>
+                            <tbody>
+                                <c:forEach var="result" items="${searchResults}">
+                                    <tr>
+                                        <td><c:out value="${result.kojinNo}" /></td>
+                                        <td>
+                                            <a href="${ctx}/koseki-member-list?kosekiNo=${result.kosekiNo}">
+                                                <c:out value="${result.kosekiNo}" />
+                                            </a>
+                                        </td>
+                                        <td><c:out value="${result.furigana}" /></td>
+                                        <td class="name-cell"><c:out value="${result.kanjiNameDisplay}" /></td>
+                                        <td><c:out value="${result.birthDate}" /></td>
+                                        <td><c:out value="${result.sexKbn}" /></td>
+                                        <td><c:out value="${result.honseki}" /></td>
+                                        <td><c:out value="${result.hittoshaName}" /></td>
+                                    </tr>
+                                </c:forEach>
+                            </tbody>
+                        </table>
+                    </div>
 
-            <c:otherwise>
-                <div class="message">
-                    <c:out value="${errorMessage}" />
-                </div>
-            </c:otherwise>
-        </c:choose>
+                </c:when>
 
-        <nav class="navigation">
-            <a class="btn" href="${ctx}/kojin-search">戻る（個人検索へ）</a>
-            <a class="btn" href="${ctx}/menu">業務選択へ</a>
-        </nav>
-
-    </main>
+                <c:otherwise>
+                    <div class="message">
+                        <c:out value="${errorMessage}" />
+                    </div>
+                </c:otherwise>
+            </c:choose>
+        </main>
     </body>
 </html>
