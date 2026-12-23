@@ -163,8 +163,10 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                margin-bottom: 20px;
                 gap: 16px;
+                margin-bottom: 10px;
+                padding-bottom: 15px;
+                border-bottom: 3px solid #315b85;
             }
 
             .page-header h1 {
