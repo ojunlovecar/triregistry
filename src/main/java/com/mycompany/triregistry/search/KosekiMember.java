@@ -10,30 +10,40 @@ package com.mycompany.triregistry.search;
  */
 public class KosekiMember 
 {
+    // 基本情報
     private final String kojinNo;
     private final Integer kosekiKirokuJunNo;
     private final String kanjiName;
     private final String furigana;
     private final String birthDate;
     private final String josekiDate;
+
+    // 正式な戸籍情報
     private final String fuboZokugaraCode;
     private final String yoFuboZokugaraCode;
-    private String testRelationship;
     private final String hittoshaKbn;
     private final String haigushaKbn;
 
+    // テスト用情報
+    private final String testRelationship;
+    private final String testGender;
+
+    // 画面表示用
+    private String fuboZokugaraDisplay;
+
     public KosekiMember(
-            String kojinNo,     //個人番号
-            Integer kosekiKirokuJunNo,      //記録番号
-            String kanjiName,               //漢字氏名
-            String furigana,                //ふりがな
-            String birthDate,               //誕生日(出生日)
-            String josekiDate,              //除籍日
+            String kojinNo,
+            Integer kosekiKirokuJunNo,
+            String kanjiName,
+            String furigana,
+            String birthDate,
+            String josekiDate,
             String fuboZokugaraCode,
             String yoFuboZokugaraCode,
             String hittoshaKbn,
             String haigushaKbn,
-            String testRelationship) 
+            String testRelationship,
+            String testGender)
     {
         this.kojinNo = kojinNo;
         this.kosekiKirokuJunNo = kosekiKirokuJunNo;
@@ -41,11 +51,17 @@ public class KosekiMember
         this.furigana = furigana;
         this.birthDate = birthDate;
         this.josekiDate = josekiDate;
+
         this.fuboZokugaraCode = fuboZokugaraCode;
         this.yoFuboZokugaraCode = yoFuboZokugaraCode;
         this.hittoshaKbn = hittoshaKbn;
         this.haigushaKbn = haigushaKbn;
+
         this.testRelationship = testRelationship;
+        this.testGender = testGender;
+
+        // 初期表示値
+        this.fuboZokugaraDisplay = testRelationship;
     }
 
     public String getKojinNo() {
@@ -59,9 +75,8 @@ public class KosekiMember
     public String getKanjiName() {
         return kanjiName;
     }
-    
-    public String getKanjiNameDisplay() 
-    {
+
+    public String getKanjiNameDisplay() {
         return KojinNameFormatter.format(kanjiName, furigana);
     }
 
@@ -72,29 +87,28 @@ public class KosekiMember
     public String getBirthDate() {
         return birthDate;
     }
-    
-    //生年月日の月又は日が1桁の場合、0を外す(例:01→1)
-    public String getBirthDateDisplay() 
+
+    public String getBirthDateDisplay()
     {
-        if (birthDate == null || !birthDate.matches("\\d{8}")) 
+        if (birthDate == null || !birthDate.matches("\\d{8}"))
         {
             return birthDate == null ? "" : birthDate;
         }
 
-            int month = Integer.parseInt(birthDate.substring(4, 6));
-            int day = Integer.parseInt(birthDate.substring(6, 8));
+        int month = Integer.parseInt(birthDate.substring(4, 6));
+        int day = Integer.parseInt(birthDate.substring(6, 8));
 
-        return birthDate.substring(0, 4) + "年"+ month + "月"+ day + "日";
+        return birthDate.substring(0, 4)
+                + "年" + month + "月" + day + "日";
     }
 
     public String getJosekiDate() {
         return josekiDate;
     }
-    
-    //除籍日の月又は日が1桁の場合、0を外す(例:01→1)
-    public String getJosekiDateDisplay() 
+
+    public String getJosekiDateDisplay()
     {
-        if (josekiDate == null || !josekiDate.matches("\\d{8}")) 
+        if (josekiDate == null || !josekiDate.matches("\\d{8}"))
         {
             return josekiDate == null ? "" : josekiDate;
         }
@@ -102,7 +116,8 @@ public class KosekiMember
         int month = Integer.parseInt(josekiDate.substring(4, 6));
         int day = Integer.parseInt(josekiDate.substring(6, 8));
 
-        return josekiDate.substring(0, 4) + "年"+ month + "月"+ day + "日";
+        return josekiDate.substring(0, 4)
+                + "年" + month + "月" + day + "日";
     }
 
     public String getFuboZokugaraCode() {
@@ -120,9 +135,20 @@ public class KosekiMember
     public String getHaigushaKbn() {
         return haigushaKbn;
     }
-    
-    public String getTestRelationship() 
-    {
+
+    public String getTestRelationship() {
         return testRelationship;
+    }
+
+    public String getTestGender() {
+        return testGender;
+    }
+
+    public String getFuboZokugaraDisplay() {
+        return fuboZokugaraDisplay;
+    }
+
+    public void setFuboZokugaraDisplay(String fuboZokugaraDisplay) {
+        this.fuboZokugaraDisplay = fuboZokugaraDisplay;
     }
 }

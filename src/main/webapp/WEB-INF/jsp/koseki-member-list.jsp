@@ -203,7 +203,6 @@
                     <th>除籍日</th>
                     <th>父母との続柄</th>
                     <th>養父母との続柄</th>
-                    <th>続柄（テスト）</th>
                 </tr>
             </thead>
             <tbody>
@@ -213,18 +212,17 @@
                         <td class="name-cell"><c:out value="${member.kanjiNameDisplay}" /></td>
                         <td><c:out value="${member.birthDateDisplay}" /></td>
                         <td><c:out value="${member.josekiDateDisplay}" /></td>
-                        <td><c:out value="${member.fuboZokugaraCode}" /></td>
-                        <td><c:out value="${member.yoFuboZokugaraCode}" /></td>
                         <td>
                             <c:choose>
-                                <c:when test="${not empty member.testRelationship}">
-                                    <c:out value="${member.testRelationship}" />
+                                <c:when test="${not empty member.testRelationshipDisplay}">
+                                    <c:out value="${member.testRelationshipDisplay}" />
                                 </c:when>
                                 <c:otherwise>
                                     —
                                 </c:otherwise>
                             </c:choose>
                         </td>
+                        <td><c:out value="${member.yoFuboZokugaraCode}" /></td>
                     </tr>
                 </c:forEach>
             </tbody>

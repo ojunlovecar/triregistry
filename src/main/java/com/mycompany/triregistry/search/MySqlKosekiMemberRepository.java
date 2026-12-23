@@ -11,6 +11,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.sql.DataSource;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -42,7 +45,8 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
             + "kt.yo_fubo_zokugara_code, "
             + "kt.hittosha_kbn, "
             + "kt.haigusha_kbn, "
-            + "tr.relationship AS test_relationship "
+            + "tr.relationship AS test_relationship, "
+            + "tr.gender AS test_gender "
             + "FROM koseki_db.kojin_tokutei kt "
             + "LEFT JOIN koseki_db.kojin_shimei sh "
             + "ON sh.kojin_no = kt.kojin_no "
@@ -89,6 +93,7 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
                             rs.getString("yo_fubo_zokugara_code"),
                             rs.getString("hittosha_kbn"),
                             rs.getString("haigusha_kbn"),
+                            rs.getString("test_relationship"),
                             rs.getString("test_relationship")
                     );
 
@@ -101,7 +106,60 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
         {
             throw new RuntimeException("戸籍構成員の取得に失敗しました。", e);
         }
+        
+        // 「子」に該当する構成員を抽出
+        List<KosekiMember> children = new ArrayList<>();
 
+        for (KosekiMember member : members)
+        {
+            if ("子".equals(member.getTestRelationship()))
+            {
+                children.add(member);
+            }
+        }
+
+        // 生年月日順、同じ場合は個人番号順
+        children.sort(
+            Comparator.comparing(
+                KosekiMember::getBirthDate,
+                Comparator.nullsLast(String::compareTo)
+            ).thenComparing(
+                KosekiMember::getKojinNo,
+                Comparator.nullsLast(String::compareTo)
+            )
+        );
+
+        // 男女別に出生順位を集計
+        Map<String, Integer> birthOrder = new HashMap<>();
+        
+        //男性側の続柄
+        String[] maleLabels = {"長男", "二男", "三男", "四男", "五男"};
+        
+        //女性側の続柄
+        String[] femaleLabels = {"長女", "二女", "三女", "四女", "五女"};
+
+        for (KosekiMember child : children)
+        {
+            String gender = child.getTestGender();
+
+            if (!"男".equals(gender) && !"女".equals(gender))
+            {
+                continue;
+            }
+
+            int order = birthOrder.getOrDefault(gender, 0) + 1;
+            birthOrder.put(gender, order);
+
+            String[] labels = "男".equals(gender)
+                    ? maleLabels
+                    : femaleLabels;
+
+            if (order <= labels.length)
+            {
+                child.setTestRelationshipDisplay(labels[order - 1]);
+            }
+        }
+        
         return members;
     }
 }
