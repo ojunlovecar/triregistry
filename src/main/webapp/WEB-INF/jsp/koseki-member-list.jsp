@@ -208,14 +208,14 @@
             <tbody>
                 <c:forEach var="member" items="${members}" varStatus="status">
                     <tr>
-                        <td><c:out value="${status.count}" /></td>
+                        <td align="center"><c:out value="${status.count}" /></td>
                         <td class="name-cell"><c:out value="${member.kanjiNameDisplay}" /></td>
                         <td><c:out value="${member.birthDateDisplay}" /></td>
                         <td><c:out value="${member.josekiDateDisplay}" /></td>
                         <td>
                             <c:choose>
-                                <c:when test="${not empty member.testRelationshipDisplay}">
-                                    <c:out value="${member.testRelationshipDisplay}" />
+                                <c:when test="${not empty member.fuboZokugaraDisplay}">
+                                    <c:out value="${member.fuboZokugaraDisplay}" />
                                 </c:when>
                                 <c:otherwise>
                                     —

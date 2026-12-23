@@ -71,8 +71,8 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
             + "kt.koseki_kiroku_jun_no ASC";
 
         try (Connection conn = dataSource.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
-
+            PreparedStatement ps = conn.prepareStatement(sql)) 
+        {
             ps.setString(1, kosekiNo);
 
             try (ResultSet rs = ps.executeQuery()) {
@@ -112,7 +112,9 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
 
         for (KosekiMember member : members)
         {
-            if ("子".equals(member.getTestRelationship()))
+            if ("子".equals(member.getTestRelationship())            
+            && member.getBirthDate() != null
+            && member.getBirthDate().matches("\\d{8}"))
             {
                 children.add(member);
             }
