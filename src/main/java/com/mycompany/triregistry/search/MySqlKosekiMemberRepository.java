@@ -94,7 +94,7 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
                             rs.getString("hittosha_kbn"),
                             rs.getString("haigusha_kbn"),
                             rs.getString("test_relationship"),
-                            rs.getString("test_relationship")
+                            rs.getString("test_gender")
                     );
 
                     members.add(member);
@@ -156,7 +156,7 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
 
             if (order <= labels.length)
             {
-                child.setTestRelationshipDisplay(labels[order - 1]);
+                child.setFuboZokugaraDisplay(labels[order - 1]);
             }
         }
         
