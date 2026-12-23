@@ -40,10 +40,31 @@
                     <c:forEach var="it" items="${menu.items}">
                         <li>
                             <span class="no"><c:out value="${it.number}" />.</span>
-                            <a href="${ctx}/menu?selectNo=${it.number}"
-                               class="menu-link">
-                                <c:out value="${it.label}" />
-                            </a>
+                            <c:choose>
+                                <%-- 戸籍業務メニュー：サブメニューへのリンク --%>
+                                <c:when test="${isMain && it.subMenu}">
+                                    <a href="${ctx}/submenu?id=${it.targetMenuId}"
+                                       class="menu-link">
+                                        <c:out value="${it.label}" />
+                                    </a>
+                                </c:when>
+
+                                <%-- 戸籍業務メニュー：未実装業務へのリンク --%>
+                                <c:when test="${isMain}">
+                                    <a href="${ctx}/menu?selectNo=${it.number}"
+                                       class="menu-link">
+                                        <c:out value="${it.label}" />
+                                    </a>
+                                </c:when>
+
+                                <%-- サブメニューの業務項目 --%>
+                                <c:otherwise>
+                                    <a href="${ctx}/submenu?id=${menu.id}&amp;selectNo=${it.number}"
+                                       class="menu-link">
+                                        <c:out value="${it.label}" />
+                                    </a>
+                                </c:otherwise>
+                            </c:choose>
                         </li>
                     </c:forEach>
                 </ol>

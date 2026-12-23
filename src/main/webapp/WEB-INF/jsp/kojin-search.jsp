@@ -178,24 +178,49 @@
             kuSelect.style.display = "none";
         }
         
-            // 検索送信時に本籍地文字列を組み立てる
-    const searchForm = document.querySelector("form");
+        // 検索送信時に本籍地文字列を組み立てる
+        const searchForm = document.querySelector("form");
 
-    searchForm.addEventListener("submit", function () {
+        searchForm.addEventListener("submit", function () {
 
-        let honseki = "";
+            let honseki = "";
 
-        if (todofukenSelect.value && shichosonSelect.value) 
-        {
-            const todofukenName =todofukenSelect.options[todofukenSelect.selectedIndex].text;
-            const shichosonName =shichosonSelect.options[shichosonSelect.selectedIndex].text;
-            const kuName = kuSelect.value? kuSelect.options[kuSelect.selectedIndex].text: "";
-            honseki = todofukenName + shichosonName + kuName;
-        }
+            // 都道府県が選択されている場合
+            if (todofukenSelect.value) {
 
-        document.getElementById("honseki").value = honseki;
-            
-    });
+                const todofukenName =
+                    todofukenSelect.options[
+                        todofukenSelect.selectedIndex
+                    ].text;
+
+                honseki = todofukenName;
+
+                // 市町村が選択されている場合
+                if (shichosonSelect.value) {
+
+                    const shichosonName =
+                        shichosonSelect.options[
+                            shichosonSelect.selectedIndex
+                        ].text;
+
+                    honseki += shichosonName;
+
+                    // 行政区が選択されている場合
+                    if (kuSelect.value) {
+
+                        const kuName =
+                            kuSelect.options[
+                                kuSelect.selectedIndex
+                            ].text;
+
+                        honseki += kuName;
+                    }
+                }
+            }
+
+            document.getElementById("honseki").value = honseki;
+
+        });
     
     // 前回の本籍地選択を復元
     async function restoreHonseki() 

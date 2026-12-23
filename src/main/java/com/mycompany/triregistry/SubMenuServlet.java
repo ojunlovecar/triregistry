@@ -24,11 +24,46 @@ public class SubMenuServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException 
     {
         Menu menu = MenuRepository.find(req.getParameter("id"));
-        if (menu == null) 
-        {
+
+        if (menu == null) {
             resp.sendRedirect(req.getContextPath() + "/menu");
             return;
         }
+
+        String selectNo = req.getParameter("selectNo");
+
+        // リンクから選択番号が渡された場合
+        if (selectNo != null) {
+            int no = MenuSupport.parseNumber(
+                    selectNo, menu.getSelectDigits());
+
+            MenuItem item = no < 0 ? null : menu.findItem(no);
+
+            if (item == null) {
+                MenuSupport.render(
+                        req, resp, menu, "選択番号が正しくありません");
+                return;
+            }
+
+            // サブメニューへの遷移
+            if (item.isSubMenu()) {
+                resp.sendRedirect(
+                        req.getContextPath() + "/submenu?id="
+                        + item.getTargetMenuId());
+                return;
+            }
+
+            // 個人検索への遷移
+            if ("search".equals(menu.getId()) && item.getNumber() == 1) {
+                resp.sendRedirect(req.getContextPath() + "/kojin-search");
+                return;
+            }
+
+            // それ以外は未実装画面
+            MenuSupport.renderNotImplemented(req, resp, menu, item);
+            return;
+        }
+
         MenuSupport.render(req, resp, menu, null);
     }
 

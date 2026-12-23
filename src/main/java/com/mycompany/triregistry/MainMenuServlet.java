@@ -27,19 +27,48 @@ public class MainMenuServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException
     {
-        // 個人検索の状態を初期化
-        HttpSession session = req.getSession(false);
+        String selectNo = req.getParameter("selectNo");
 
-        if (session != null) {
-            session.removeAttribute("lastKojinSearchCondition");
-            session.removeAttribute("lastTodofukenCode");
-            session.removeAttribute("lastShichosonCode");
-            session.removeAttribute("lastKuCode");
-            session.removeAttribute("lastKojinSearchResults");
-            session.removeAttribute("lastKojinSearchError");
-        }
+         // リンクから業務選択番号が渡された場合
+         if (selectNo != null) 
+         {
+             Menu main = MenuRepository.find(MenuRepository.MAIN);
 
-        MenuSupport.render(req, resp, MenuRepository.find(MenuRepository.MAIN), null);
+             int no = MenuSupport.parseNumber(
+                     selectNo, main.getSelectDigits());
+
+             MenuItem item = no < 0 ? null : main.findItem(no);
+
+             if (item == null) {
+                 MenuSupport.render(
+                         req, resp, main, "業務選択番号が正しくありません");
+                 return;
+             }
+
+             if (item.isSubMenu()) {
+                 resp.sendRedirect(
+                         req.getContextPath() + "/submenu?id="
+                         + item.getTargetMenuId());
+             } else {
+                 MenuSupport.renderNotImplemented(
+                         req, resp, main, item);
+             }
+             return;
+         }
+
+         // 個人検索の状態を初期化
+         HttpSession session = req.getSession(false);
+
+         if (session != null) {
+             session.removeAttribute("lastKojinSearchCondition");
+             session.removeAttribute("lastTodofukenCode");
+             session.removeAttribute("lastShichosonCode");
+             session.removeAttribute("lastKuCode");
+             session.removeAttribute("lastKojinSearchResults");
+             session.removeAttribute("lastKojinSearchError");
+         }
+
+         MenuSupport.render(req, resp, MenuRepository.find(MenuRepository.MAIN), null);
     }
 
     @Override
