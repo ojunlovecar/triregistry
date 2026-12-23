@@ -83,7 +83,24 @@ button:hover, .btn:hover { opacity: .85; }
 .notice { margin: 32px 0; padding: 16px; border-left: 4px solid var(--accent); background: var(--bg); }
 
 /* ログイン画面 */
+.login-form {
+    padding-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
 .login-form label {
-    position: relative;
-    top: 6px;
+    display: inline-block;
+    position: static;
+    margin: 0;
+}
+
+.login-form input {
+    display: inline-block;
+}
+
+.login-form button {
+    display: inline-block;
+    margin: 0;
 }

@@ -40,7 +40,10 @@
                     <c:forEach var="it" items="${menu.items}">
                         <li>
                             <span class="no"><c:out value="${it.number}" />.</span>
-                            <span class="label"><c:out value="${it.label}" /></span>
+                            <a href="${ctx}/menu?selectNo=${it.number}"
+                               class="menu-link">
+                                <c:out value="${it.label}" />
+                            </a>
                         </li>
                     </c:forEach>
                 </ol>
