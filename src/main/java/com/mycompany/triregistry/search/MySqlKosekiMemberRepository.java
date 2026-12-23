@@ -41,7 +41,8 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
             + "kt.fubo_zokugara_code, "
             + "kt.yo_fubo_zokugara_code, "
             + "kt.hittosha_kbn, "
-            + "kt.haigusha_kbn "
+            + "kt.haigusha_kbn, "
+            + "tr.relationship AS test_relationship "
             + "FROM koseki_db.kojin_tokutei kt "
             + "LEFT JOIN koseki_db.kojin_shimei sh "
             + "ON sh.kojin_no = kt.kojin_no "
@@ -50,6 +51,8 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
             + "    FROM koseki_db.kojin_shimei sh2 "
             + "    WHERE sh2.kojin_no = kt.kojin_no "
             + ") "
+            + "LEFT JOIN koseki_db.kojin_test_relationship tr "
+            + "ON tr.kojin_no = kt.kojin_no "
             + "WHERE kt.koseki_no = ? "
             + "ORDER BY "
             + "CASE "
@@ -85,7 +88,8 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
                             rs.getString("fubo_zokugara_code"),
                             rs.getString("yo_fubo_zokugara_code"),
                             rs.getString("hittosha_kbn"),
-                            rs.getString("haigusha_kbn")
+                            rs.getString("haigusha_kbn"),
+                            rs.getString("test_relationship")
                     );
 
                     members.add(member);

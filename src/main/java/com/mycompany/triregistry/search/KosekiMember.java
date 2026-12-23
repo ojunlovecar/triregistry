@@ -18,6 +18,7 @@ public class KosekiMember
     private final String josekiDate;
     private final String fuboZokugaraCode;
     private final String yoFuboZokugaraCode;
+    private String testRelationship;
     private final String hittoshaKbn;
     private final String haigushaKbn;
 
@@ -31,7 +32,8 @@ public class KosekiMember
             String fuboZokugaraCode,
             String yoFuboZokugaraCode,
             String hittoshaKbn,
-            String haigushaKbn) 
+            String haigushaKbn,
+            String testRelationship) 
     {
         this.kojinNo = kojinNo;
         this.kosekiKirokuJunNo = kosekiKirokuJunNo;
@@ -43,6 +45,7 @@ public class KosekiMember
         this.yoFuboZokugaraCode = yoFuboZokugaraCode;
         this.hittoshaKbn = hittoshaKbn;
         this.haigushaKbn = haigushaKbn;
+        this.testRelationship = testRelationship;
     }
 
     public String getKojinNo() {
@@ -116,5 +119,10 @@ public class KosekiMember
 
     public String getHaigushaKbn() {
         return haigushaKbn;
+    }
+    
+    public String getTestRelationship() 
+    {
+        return testRelationship;
     }
 }

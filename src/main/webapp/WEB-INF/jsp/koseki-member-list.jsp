@@ -152,6 +152,12 @@
             .name-cell {
                 white-space: nowrap;
             }
+            
+            .member-table .name-cell {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
         </style>
     </head>
     <body>
@@ -197,6 +203,7 @@
                     <th>除籍日</th>
                     <th>父母との続柄</th>
                     <th>養父母との続柄</th>
+                    <th>続柄（テスト）</th>
                 </tr>
             </thead>
             <tbody>
@@ -208,6 +215,16 @@
                         <td><c:out value="${member.josekiDateDisplay}" /></td>
                         <td><c:out value="${member.fuboZokugaraCode}" /></td>
                         <td><c:out value="${member.yoFuboZokugaraCode}" /></td>
+                        <td>
+                            <c:choose>
+                                <c:when test="${not empty member.testRelationship}">
+                                    <c:out value="${member.testRelationship}" />
+                                </c:when>
+                                <c:otherwise>
+                                    —
+                                </c:otherwise>
+                            </c:choose>
+                        </td>
                     </tr>
                 </c:forEach>
             </tbody>
