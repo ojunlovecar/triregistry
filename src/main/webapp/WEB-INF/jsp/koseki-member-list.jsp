@@ -148,6 +148,10 @@
                     font-size: 12px;
                 }
             }
+            
+            .name-cell {
+                white-space: nowrap;
+            }
         </style>
     </head>
     <body>
@@ -199,7 +203,7 @@
                 <c:forEach var="member" items="${members}" varStatus="status">
                     <tr>
                         <td><c:out value="${status.count}" /></td>
-                        <td><c:out value="${member.kanjiName}" /></td>
+                        <td class="name-cell"><c:out value="${member.kanjiNameDisplay}" /></td>
                         <td><c:out value="${member.birthDateDisplay}" /></td>
                         <td><c:out value="${member.josekiDateDisplay}" /></td>
                         <td><c:out value="${member.fuboZokugaraCode}" /></td>

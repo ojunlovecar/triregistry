@@ -38,6 +38,11 @@
 
             .result-table th {
                 background: var(--bg);
+                text-align: center;
+            }
+            
+            .result-table .name-cell {
+                white-space: nowrap;
             }
 
             .result-table tbody tr:hover {
@@ -54,6 +59,16 @@
             .message {
                 margin: 20px 0;
                 color: #c00;
+            }
+            
+            .screen {
+                max-width: 1400px;
+            }
+            
+            .result-table .name-cell {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
         </style>
     </head>
@@ -103,7 +118,7 @@
                                         </a>
                                     </td>
                                     <td><c:out value="${result.furigana}" /></td>
-                                    <td><c:out value="${result.kanjiName}" /></td>
+                                    <td class="name-cell"><c:out value="${result.kanjiNameDisplay}" /></td>
                                     <td><c:out value="${result.birthDate}" /></td>
                                     <td><c:out value="${result.sexKbn}" /></td>
                                     <td><c:out value="${result.honseki}" /></td>

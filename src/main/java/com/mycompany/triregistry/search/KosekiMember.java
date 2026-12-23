@@ -56,6 +56,11 @@ public class KosekiMember
     public String getKanjiName() {
         return kanjiName;
     }
+    
+    public String getKanjiNameDisplay() 
+    {
+        return KojinNameFormatter.format(kanjiName, furigana);
+    }
 
     public String getFurigana() {
         return furigana;

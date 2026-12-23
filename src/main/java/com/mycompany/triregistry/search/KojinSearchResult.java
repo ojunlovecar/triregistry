@@ -70,4 +70,9 @@ public class KojinSearchResult
     public String getHittoshaName() {
         return hittoshaName;
     }
+    
+    public String getKanjiNameDisplay() 
+    {
+    return KojinNameFormatter.format(kanjiName, furigana);
+    }
 }
