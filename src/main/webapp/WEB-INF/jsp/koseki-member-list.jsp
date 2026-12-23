@@ -245,6 +245,7 @@
                     <th>父母との続柄</th>
                     <th>養父母との続柄</th>
                     <th>筆頭者</th>
+                    <th>配偶者</th>
                 </tr>
             </thead>
             <tbody>
@@ -265,7 +266,8 @@
                             </c:choose>
                         </td>
                         <td><c:out value="${member.yoFuboZokugaraCode}" /></td>
-                        <td align="center"><c:if test="${member.hittoshaKbn eq '1'}">○</c:if></td>
+                        <td align="center"><c:if test="${member.hittoshaKbn eq '1'}">○</c:if> </td>
+                        <td align="center"><c:if test="${member.haigushaKbn eq '1'}">○</c:if></td>
                     </tr>
                 </c:forEach>
             </tbody>
