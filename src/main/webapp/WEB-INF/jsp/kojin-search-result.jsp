@@ -49,16 +49,16 @@
                 background: #eef4fa;
             }
 
-            .operator-line {
-                margin: 0;
-                flex: 1;
-            }
-            
             .operator-actions {
-                display: flex;
-                justify-content: space-between;
+                display: grid;
+                grid-template-columns: 1fr auto;
                 align-items: center;
-                margin: 16px 0;
+                width: 100%;
+                margin: 6px 0;
+            }
+
+            .operator-line {
+                text-align: left;
             }
 
             .navigation {
@@ -96,11 +96,13 @@
                 </span>
             </header>
 
-            <div class="operator-line">
-                操作者:
-                <c:out value="${sessionScope.operator.name}" />
-                (<c:out value="${sessionScope.operator.id}" />)
-                <nav class="header-actions">
+           <div class="operator-actions">
+                <div class="operator-line">
+                    操作者:
+                    <c:out value="${sessionScope.operator.name}" />
+                    (<c:out value="${sessionScope.operator.id}" />)
+                </div>
+                <nav class="navigation">
                     <a class="btn" href="${ctx}/kojin-search">戻る（個人検索へ）</a>
                     <a class="btn" href="${ctx}/menu">業務選択へ</a>
                 </nav>

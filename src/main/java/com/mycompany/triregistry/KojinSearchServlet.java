@@ -12,13 +12,13 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import java.time.*;
 import java.util.List;
 import com.mycompany.triregistry.search.KojinSearchCondition;
 import com.mycompany.triregistry.search.KojinSearchRepository;
 import com.mycompany.triregistry.search.KojinSearchResult;
 import com.mycompany.triregistry.search.HonsekiRepository;
 import com.mycompany.triregistry.search.Todofuken;
+import com.mycompany.triregistry.util.EraDate;
 
 /**
  * @author okjun
@@ -64,19 +64,19 @@ public class KojinSearchServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
     {
-            request.setAttribute("systemDate", LocalDate.now().toString());
+            request.setAttribute("systemDate", EraDate.today());
             
-                // 検索結果画面の表示要求
-                if ("result".equals(request.getParameter("view"))) 
-                {
-                    HttpSession session = request.getSession();
-                    request.setAttribute("searchResults",session.getAttribute("lastKojinSearchResults"));
-                    request.setAttribute("errorMessage",session.getAttribute("lastKojinSearchError"));
+            // 検索結果画面の表示要求
+            if ("result".equals(request.getParameter("view"))) 
+            {
+                HttpSession session = request.getSession();
+                request.setAttribute("searchResults",session.getAttribute("lastKojinSearchResults"));
+                request.setAttribute("errorMessage",session.getAttribute("lastKojinSearchError"));
 
-                    request.getRequestDispatcher("/WEB-INF/jsp/kojin-search-result.jsp").forward(request, response);
+                request.getRequestDispatcher("/WEB-INF/jsp/kojin-search-result.jsp").forward(request, response);
 
-                    return;
-                }
+                return;
+            }
             
             loadTodofukenList(request);
             
@@ -108,7 +108,7 @@ public class KojinSearchServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
     {
         request.setCharacterEncoding("UTF-8");
-        request.setAttribute("systemDate",LocalDate.now().toString());
+        request.setAttribute("systemDate",EraDate.today());
         loadTodofukenList(request);
         
         try
