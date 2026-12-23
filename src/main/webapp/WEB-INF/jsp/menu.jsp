@@ -70,7 +70,7 @@
                     <a class="btn" href="${ctx}/menu">戻る(業務選択へ)</a>
                 </c:if>
                 <form method="post" action="${ctx}/logout" class="inline">
-                    <button type="submit" class="btn">終了</button>
+                    <button type="submit" class="btn">ログアウト</button>
                 </form>
             </nav>
 

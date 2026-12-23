@@ -31,9 +31,9 @@
             }
 
             h1 {
-                margin-bottom: 10px;
-                padding-bottom: 15px;
-                border-bottom: 3px solid #315b85;
+                margin: 0;
+                padding-bottom: 0;
+                border-bottom: none;
                 color: #234568;
                 font-size: 28px;
             }
@@ -158,10 +158,49 @@
                 overflow: hidden;
                 text-overflow: ellipsis;
             }
+            
+            .page-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                gap: 16px;
+            }
+
+            .page-header h1 {
+                margin: 0;
+            }
+
+            .top-actions {
+                display: flex;
+                justify-content: flex-end;
+                gap: 10px;
+                flex-shrink: 0;
+            }
+
+            .top-actions a {
+                display: inline-block;
+                padding: 9px 18px;
+                border-radius: 5px;
+                background-color: #315b85;
+                color: #fff;
+                text-decoration: none;
+                font-size: 14px;
+            }
+
+            .top-actions a:hover {
+                background-color: #234568;
+            }
         </style>
     </head>
     <body>
-        <h1>戸籍構成員一覧</h1>
+        <div class="page-header">
+            <h1>戸籍構成員一覧</h1>
+            <div class="top-actions">
+                <a href="${pageContext.request.contextPath}/kojin-search?view=result">戻る</a>
+                <a href="${pageContext.request.contextPath}/menu">業務メニューへ</a>
+            </div>
+        </div>
         <p>
             戸籍番号：<c:out value="${kosekiNo}" />
         </p>
@@ -203,6 +242,7 @@
                     <th>除籍日</th>
                     <th>父母との続柄</th>
                     <th>養父母との続柄</th>
+                    <th>筆頭者</th>
                 </tr>
             </thead>
             <tbody>
@@ -223,6 +263,7 @@
                             </c:choose>
                         </td>
                         <td><c:out value="${member.yoFuboZokugaraCode}" /></td>
+                        <td align="center"><c:if test="${member.hittoshaKbn eq '1'}">○</c:if></td>
                     </tr>
                 </c:forEach>
             </tbody>
