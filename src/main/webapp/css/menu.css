@@ -81,3 +81,9 @@ button:hover, .btn:hover { opacity: .85; }
 .error::before { content: "⚠ "; }
 
 .notice { margin: 32px 0; padding: 16px; border-left: 4px solid var(--accent); background: var(--bg); }
+
+/* ログイン画面 */
+.login-form label {
+    position: relative;
+    top: 6px;
+}
