@@ -32,7 +32,7 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
     public List<KosekiMember> findByKosekiNo(String kosekiNo) 
     {
         List<KosekiMember> members = new ArrayList<>();
-
+                
         String sql =
             "SELECT "
             + "kt.kojin_no, "
@@ -105,6 +105,44 @@ public class MySqlKosekiMemberRepository implements KosekiMemberRepository
         catch (SQLException e) 
         {
             throw new RuntimeException("戸籍構成員の取得に失敗しました。", e);
+        }
+        
+        // 筆頭者の配偶者区分を取得
+        String headHaigushaKbn = null;
+
+        for (KosekiMember member : members)
+        {
+            if ("1".equals(member.getHittoshaKbn()))
+            {
+                headHaigushaKbn = member.getHaigushaKbn();
+                break;
+            }
+        }
+
+        // 筆頭者の配偶者に該当する構成員を判定
+        String targetHaigushaKbn = null;
+
+        if ("1".equals(headHaigushaKbn))
+        {
+            // 筆頭者が夫の場合、妻を配偶者として表示
+            targetHaigushaKbn = "2";
+        }
+        else if ("2".equals(headHaigushaKbn))
+        {
+            // 筆頭者が妻の場合、夫を配偶者として表示
+            targetHaigushaKbn = "1";
+        }
+
+        if (targetHaigushaKbn != null)
+        {
+            for (KosekiMember member : members)
+            {
+                if (!"1".equals(member.getHittoshaKbn())
+                        && targetHaigushaKbn.equals(member.getHaigushaKbn()))
+                {
+                    member.setHaigushaDisplay(true);
+                }
+            }
         }
         
         // 「子」に該当する構成員を抽出

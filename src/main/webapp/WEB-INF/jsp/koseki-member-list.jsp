@@ -267,7 +267,7 @@
                         </td>
                         <td><c:out value="${member.yoFuboZokugaraCode}" /></td>
                         <td align="center"><c:if test="${member.hittoshaKbn eq '1'}">○</c:if> </td>
-                        <td align="center"><c:if test="${member.haigushaKbn eq '1'}">○</c:if></td>
+                        <td align="center"><c:if test="${member.haigushaDisplay}">○</c:if></td>
                     </tr>
                 </c:forEach>
             </tbody>

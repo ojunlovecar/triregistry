@@ -30,6 +30,7 @@ public class KosekiMember
 
     // 画面表示用
     private String fuboZokugaraDisplay;
+    private boolean haigushaDisplay;
 
     public KosekiMember(
             String kojinNo,
@@ -150,5 +151,13 @@ public class KosekiMember
 
     public void setFuboZokugaraDisplay(String fuboZokugaraDisplay) {
         this.fuboZokugaraDisplay = fuboZokugaraDisplay;
+    }
+    
+    public boolean isHaigushaDisplay() {
+        return haigushaDisplay;
+    }
+
+    public void setHaigushaDisplay(boolean haigushaDisplay) {
+        this.haigushaDisplay = haigushaDisplay;
     }
 }
