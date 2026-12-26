@@ -8,7 +8,7 @@
  * @author okjun
  */
 
-import com.mycompany.koseki.security.PasswordHash;
+import security.PasswordHash;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
